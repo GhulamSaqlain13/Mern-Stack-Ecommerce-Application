@@ -3,7 +3,6 @@ import User from "../models/userModel.js";
 export const registerUser = async (req, res) => {
   try {
     const { name, email, password } = req.body;
-    console.log(req.body);
     if (!name || !email || !password) {
       return res
         .status(400)

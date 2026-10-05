@@ -1,6 +1,6 @@
 import nodemailer from "nodemailer";
 import dotenv from "dotenv";
-dotenv.config({ path: "./config/config.env" });
+dotenv.config({ path: new URL("../.env", import.meta.url) });
 
 const transporter = nodemailer.createTransport({
   service: "Gmail",

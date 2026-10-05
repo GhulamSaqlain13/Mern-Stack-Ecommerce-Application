@@ -9,7 +9,7 @@ import dashboardRoutes from "./routes/analyticsRoutes.js";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 
-dotenv.config({ path: "./config/config.env" });
+dotenv.config({ path: new URL("./.env", import.meta.url) });
 const app = express();
 const port = process.env.PORT || 3000;
 
@@ -42,7 +42,7 @@ app.use("/api/v1/cart", cartRoutes);
 app.use("/api/v1/payment", paymentRoutes);
 app.use("/api/v1/dashboard", dashboardRoutes);
 
-connectDB();
+await connectDB();
 
 app.listen(port, () => {
   console.log(`Server running on port ${port}`);
