@@ -6,120 +6,262 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-  Paper,
   Chip,
   Typography,
 } from "@mui/material";
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchOrders } from "../../app/slices/orderSlice";
 
+const cardStyles = {
+  bgcolor: "#FFFFFF",
+  border: "1px solid #EEECEA",
+  borderRadius: "24px",
+  overflow: "hidden",
+  boxSizing: "border-box",
+};
+
 const Order = () => {
   const dispatch = useDispatch();
-
   const { orders, loading } = useSelector((state) => state.order);
 
   useEffect(() => {
     dispatch(fetchOrders());
-    console.log(orders);
   }, [dispatch]);
+
+  const getStatusColor = (status) => {
+    switch (status) {
+      case "delivered":
+        return { bg: "#E3F7EA", color: "#15803D" };
+      case "shipped":
+        return { bg: "#E0F2FE", color: "#0369A1" };
+      case "processing":
+        return { bg: "#FFF4E0", color: "#E07B1A" };
+      default:
+        return { bg: "#F5F5F4", color: "#57534E" };
+    }
+  };
+
+  const getPaymentColor = (status) => {
+    return status === "paid"
+      ? { bg: "#E3F7EA", color: "#15803D" }
+      : { bg: "#FDECEC", color: "#C8312F" };
+  };
+
   return (
-    <Box
-      sx={{
-        marginBottom: "100px",
-        paddingLeft: "14%",
-        width: "100%",
-      }}
-    >
-      <Typography variant="h6" fontWeight={600} p={1}>
-        Orders Summary
-      </Typography>
-      <TableContainer component={Paper}>
-        <Table>
-          <TableHead>
-            <TableRow
-              sx={{
-                background: "linear-gradient(90deg, #667eea, #764ba2)",
-              }}
-            >
-              <TableCell sx={{ color: "white", fontWeight: "bold" }}>
-                Order ID
-              </TableCell>
-              <TableCell sx={{ color: "white", fontWeight: "bold" }}>
-                Customer
-              </TableCell>
-              <TableCell sx={{ color: "white", fontWeight: "bold" }}>
-                Phone
-              </TableCell>
-              <TableCell sx={{ color: "white", fontWeight: "bold" }}>
-                City
-              </TableCell>
-              <TableCell sx={{ color: "white", fontWeight: "bold" }}>
-                Total
-              </TableCell>
-              <TableCell sx={{ color: "white", fontWeight: "bold" }}>
-                Status
-              </TableCell>
-              <TableCell sx={{ color: "white", fontWeight: "bold" }}>
-                Payment
-              </TableCell>
-              <TableCell sx={{ color: "white", fontWeight: "bold" }}>
-                Date
-              </TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {orders.map((order) => (
-              <TableRow key={order._id}>
-                <TableCell>{order._id}</TableCell>
-
-                <TableCell>{order.shippingAddress.fullName}</TableCell>
-                <TableCell>{order.shippingAddress.phone}</TableCell>
-
-                <TableCell>{order.shippingAddress.city}</TableCell>
-
-                <TableCell>Rs {order.totalPrice}</TableCell>
-
-                <TableCell>
-                  <Chip
-                    label={order.status}
-                    color={
-                      order.status === "delivered"
-                        ? "success"
-                        : order.status === "shipped"
-                          ? "info"
-                          : "warning"
-                    }
-                    size="small"
-                  />
-                </TableCell>
-
-                <TableCell>
-                  <Chip
-                    label={order.paymentStatus}
-                    color={order.paymentStatus === "paid" ? "success" : "error"}
-                    size="small"
-                  />
-                </TableCell>
-
-                <TableCell>
-                  {new Date(order.createdAt).toLocaleDateString()}
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
-      {/* <Box
+    <>
+      {/* Page Header */}
+      <Box
         sx={{
-          border: "2px solid red",
-          marginLeft: "12%",
-          width: "90%",
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "space-between",
+          alignItems: "flex-end",
+          gap: "16px",
         }}
       >
-        Orders
-      </Box> */}
-    </Box>
+        <Box sx={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+          <Typography
+            component="h1"
+            sx={{
+              margin: 0,
+              fontFamily: "'Space Grotesk', sans-serif",
+              fontSize: { xs: "28px", md: "34px" },
+              fontWeight: 600,
+              letterSpacing: "-0.02em",
+              color: "#0F0F10",
+            }}
+          >
+            Orders
+          </Typography>
+          <Typography
+            sx={{
+              margin: 0,
+              fontSize: "15px",
+              color: "#57534E",
+            }}
+          >
+            View and manage customer orders.
+          </Typography>
+        </Box>
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: "8px",
+            bgcolor: "#F5F5F4",
+            borderRadius: "999px",
+            px: "16px",
+            py: "8px",
+          }}
+        >
+          <Typography sx={{ fontSize: "14px", fontWeight: 500, color: "#57534E" }}>
+            Total Orders:
+          </Typography>
+          <Typography
+            sx={{
+              fontSize: "14px",
+              fontWeight: 600,
+              color: "#0F0F10",
+            }}
+          >
+            {orders.length}
+          </Typography>
+        </Box>
+      </Box>
+
+      {/* Orders Table */}
+      <Box sx={cardStyles}>
+        <TableContainer>
+          <Table>
+            <TableHead>
+              <TableRow
+                sx={{
+                  bgcolor: "#0F0F10",
+                }}
+              >
+                {[
+                  "Order ID",
+                  "Customer",
+                  "Phone",
+                  "City",
+                  "Total",
+                  "Status",
+                  "Payment",
+                  "Date",
+                ].map((header) => (
+                  <TableCell
+                    key={header}
+                    sx={{
+                      color: "#FFFFFF",
+                      fontWeight: 600,
+                      fontSize: "13px",
+                      letterSpacing: "0.02em",
+                      py: 2,
+                      borderBottom: "none",
+                    }}
+                  >
+                    {header}
+                  </TableCell>
+                ))}
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {orders.length === 0 ? (
+                <TableRow>
+                  <TableCell
+                    colSpan={8}
+                    sx={{
+                      textAlign: "center",
+                      py: 8,
+                      color: "#57534E",
+                    }}
+                  >
+                    <Typography sx={{ fontSize: "16px", fontWeight: 500 }}>
+                      No orders yet
+                    </Typography>
+                    <Typography sx={{ fontSize: "14px", mt: 1 }}>
+                      Orders will appear here once customers start buying.
+                    </Typography>
+                  </TableCell>
+                </TableRow>
+              ) : (
+                orders.map((order, index) => {
+                  const statusColors = getStatusColor(order.status);
+                  const paymentColors = getPaymentColor(order.paymentStatus);
+
+                  return (
+                    <TableRow
+                      key={order._id}
+                      sx={{
+                        bgcolor: index % 2 === 0 ? "#FFFFFF" : "#FAFAF9",
+                        "&:hover": { bgcolor: "#F5F5F4" },
+                        transition: "background 0.15s",
+                      }}
+                    >
+                      <TableCell
+                        sx={{
+                          fontSize: "13px",
+                          fontFamily: "monospace",
+                          color: "#57534E",
+                          maxWidth: "120px",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                        }}
+                      >
+                        {order._id.slice(-8)}
+                      </TableCell>
+
+                      <TableCell
+                        sx={{
+                          fontSize: "14px",
+                          fontWeight: 500,
+                          color: "#0F0F10",
+                        }}
+                      >
+                        {order.shippingAddress?.fullName || "N/A"}
+                      </TableCell>
+
+                      <TableCell sx={{ fontSize: "14px", color: "#57534E" }}>
+                        {order.shippingAddress?.phone || "N/A"}
+                      </TableCell>
+
+                      <TableCell sx={{ fontSize: "14px", color: "#57534E" }}>
+                        {order.shippingAddress?.city || "N/A"}
+                      </TableCell>
+
+                      <TableCell
+                        sx={{
+                          fontSize: "14px",
+                          fontWeight: 600,
+                          color: "#0F0F10",
+                        }}
+                      >
+                        Rs {order.totalPrice}
+                      </TableCell>
+
+                      <TableCell>
+                        <Chip
+                          label={order.status}
+                          size="small"
+                          sx={{
+                            bgcolor: statusColors.bg,
+                            color: statusColors.color,
+                            fontWeight: 600,
+                            fontSize: "12px",
+                            borderRadius: "999px",
+                            textTransform: "capitalize",
+                          }}
+                        />
+                      </TableCell>
+
+                      <TableCell>
+                        <Chip
+                          label={order.paymentStatus}
+                          size="small"
+                          sx={{
+                            bgcolor: paymentColors.bg,
+                            color: paymentColors.color,
+                            fontWeight: 600,
+                            fontSize: "12px",
+                            borderRadius: "999px",
+                            textTransform: "capitalize",
+                          }}
+                        />
+                      </TableCell>
+
+                      <TableCell sx={{ fontSize: "14px", color: "#57534E" }}>
+                        {new Date(order.createdAt).toLocaleDateString()}
+                      </TableCell>
+                    </TableRow>
+                  );
+                })
+              )}
+            </TableBody>
+          </Table>
+        </TableContainer>
+      </Box>
+    </>
   );
 };
 

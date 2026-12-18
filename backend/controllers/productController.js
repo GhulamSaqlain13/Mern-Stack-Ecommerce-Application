@@ -45,6 +45,11 @@ export const createProduct = async (req, res) => {
     });
   } catch (error) {
     console.log(error);
+    // Handle Mongoose validation errors
+    if (error.name === "ValidationError") {
+      const messages = Object.values(error.errors).map((err) => err.message);
+      return res.status(400).json({ error: messages.join(", ") });
+    }
     res.status(500).json({ error: "Internal server error!" });
   }
 };
@@ -115,6 +120,11 @@ export const updateProduct = async (req, res) => {
     });
   } catch (error) {
     console.log(error);
+    // Handle Mongoose validation errors
+    if (error.name === "ValidationError") {
+      const messages = Object.values(error.errors).map((err) => err.message);
+      return res.status(400).json({ error: messages.join(", ") });
+    }
     res.status(500).json({ error: "Internal server error!" });
   }
 };
@@ -145,7 +155,7 @@ export const getAllProducts = async (req, res) => {
       message: "products get",
     });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ error: error.message });
   }
 };
 
@@ -171,7 +181,7 @@ export const getCurrentMonthProducts = async (req, res) => {
       message: "products get",
     });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ error: error.message });
   }
 };
 //filter Products
@@ -239,7 +249,7 @@ export const filterProducts = async (req, res) => {
       products,
     });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ error: error.message });
   }
 };
 export const getUniqueCategories = async (req, res) => {
@@ -248,6 +258,6 @@ export const getUniqueCategories = async (req, res) => {
     const categories = await Product.distinct("category");
     res.status(200).json(categories);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ error: error.message });
   }
 };

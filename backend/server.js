@@ -24,6 +24,12 @@ app.use((req, res, next) => {
     express.json({ limit: "10mb" })(req, res, next);
   }
 });
+app.get("/api/health", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Ecommerce API is running",
+  });
+});
 app.use(express.urlencoded({ extended: true }));
 
 app.use(

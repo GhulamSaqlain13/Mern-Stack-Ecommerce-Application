@@ -13,7 +13,7 @@ export const createCheckoutSession = async (req, res) => {
     });
 
     if (!cart || cart.cartItems.length === 0) {
-      return res.status(400).json({ message: "Cart is empty" });
+      return res.status(400).json({ error: "Cart is empty" });
     }
     // console.log(cart.cartItems[0].productId.title);
     // console.log(JSON.stringify(cart, null, 2));
@@ -58,10 +58,9 @@ export const createCheckoutSession = async (req, res) => {
     console.log(session.url);
     res.json({ url: session.url });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ error: error.message });
   }
 };
-
 export const handleStripeWebhook = async (req, res) => {
   console.log("Webhook reached backend");
 
@@ -158,6 +157,6 @@ export const getAllOrders = async (req, res) => {
       orders,
     });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ error: error.message });
   }
 };

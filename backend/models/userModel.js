@@ -8,7 +8,7 @@ const userSchema = new mongoose.Schema(
     name: {
       type: String,
       required: true,
-      minLength: [3, "Name must cotain at least 3 characters."],
+      minLength: [3, "Name must contain at least 3 characters."],
       maxLength: [30, "Name cannot exceed 30 characters."],
     },
     email: {
@@ -20,7 +20,7 @@ const userSchema = new mongoose.Schema(
     password: {
       type: String,
       required: true,
-      minLength: [8, "Password must cotain at least 8 characters."],
+      minLength: [8, "Password must contain at least 8 characters."],
       maxLength: [32, "Password cannot exceed 32 characters."],
     },
 

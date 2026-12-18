@@ -7,21 +7,21 @@ export const addToCart = async (req, res) => {
     const { productId, quantity } = req.body;
     console.log("User:", req.user);
 
-    if (!userId) return res.status(401).json({ message: "Unauthorized" });
+    if (!userId) return res.status(401).json({ error: "Unauthorized" });
 
     if (!productId || !quantity)
       return res
         .status(400)
-        .json({ message: "productId and quantity required" });
+        .json({ error: "productId and quantity required" });
 
     //  Product database se lao
     const product = await Product.findById(productId);
 
-    if (!product) return res.status(404).json({ message: "Product not found" });
+    if (!product) return res.status(404).json({ error: "Product not found" });
     //  Stock check karo
     if (product.stock < quantity) {
       return res.status(400).json({
-        message: `Only ${product.stock} items in stock`,
+        error: `Only ${product.stock} items in stock`,
       });
     }
 
@@ -64,7 +64,7 @@ export const addToCart = async (req, res) => {
       cart,
     });
   } catch (error) {
-    res.status(500).json({ message: "Server Error" });
+    res.status(500).json({ error: "Server Error" });
   }
 };
 
@@ -76,13 +76,13 @@ export const updateCartItem = async (req, res) => {
 
     const cart = await Cart.findOne({ userId });
     if (!cart) {
-      return res.status(404).json({ message: "Cart not found" });
+      return res.status(404).json({ error: "Cart not found" });
     }
     const item = cart.cartItems.find(
       (item) => item.productId.toString() === productId,
     );
     if (!item) {
-      return res.status(404).json({ message: "Item not found in cart" });
+      return res.status(404).json({ error: "Item not found in cart" });
     }
     if (quantity <= 0) {
       cart.cartItems = cart.cartItems.filter(
@@ -106,7 +106,7 @@ export const updateCartItem = async (req, res) => {
       updatedCart,
     });
   } catch (error) {
-    res.status(500).json({ message: "Server Error" });
+    res.status(500).json({ error: "Server Error" });
   }
 };
 
@@ -116,14 +116,14 @@ export const removeFromCart = async (req, res) => {
     const { productId } = req.params;
 
     if (!productId) {
-      return res.status(400).json({ message: "productId required" });
+      return res.status(400).json({ error: "productId required" });
     }
     let cart = await Cart.findOne({ userId });
 
     if (!cart) {
       return res.status(404).json({
         success: false,
-        message: "Cart not found for this user",
+        error: "Cart not found for this user",
       });
     }
     //  Item remove
@@ -146,7 +146,7 @@ export const removeFromCart = async (req, res) => {
       cart,
     });
   } catch (error) {
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ error: "Internal Server Error" });
   }
 };
 
@@ -157,7 +157,7 @@ export const clearCart = async (req, res) => {
     if (!cart) {
       return res.status(404).json({
         success: false,
-        message: "Cart not found for this user",
+        error: "Cart not found for this user",
       });
     }
     cart.cartItems = [];
@@ -169,7 +169,7 @@ export const clearCart = async (req, res) => {
       cart,
     });
   } catch (error) {
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ error: "Internal Server Error" });
   }
 };
 
@@ -202,6 +202,6 @@ export const getCart = async (req, res) => {
     });
   } catch (error) {
     console.log("GET CART ERROR:", error);
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ error: "Internal Server Error" });
   }
 };

@@ -124,7 +124,7 @@ export const getDashboardStats = async (req, res) => {
     console.error(error);
     res.status(500).json({
       success: false,
-      message: "Dashboard data error",
+      error: "Dashboard data error",
     });
   }
 };

@@ -40,6 +40,11 @@ export const registerUser = async (req, res) => {
     });
   } catch (error) {
     console.log(error);
+    // Handle Mongoose validation errors
+    if (error.name === "ValidationError") {
+      const messages = Object.values(error.errors).map((err) => err.message);
+      return res.status(400).json({ error: messages.join(", ") });
+    }
     res.status(500).json({ error: "Internal server error!" });
   }
 };

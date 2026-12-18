@@ -36,9 +36,9 @@ export const updateProduct = createAsyncThunk(
           withCredentials: true,
         },
       );
-      return res.data; // assume backend returns { user: {...}, token: "..." }
+      return res.data;
     } catch (error) {
-      return rejectWithValue(error.response?.data?.message || error.message);
+      return rejectWithValue(error.response?.data?.error || error.message);
     }
   },
 );
@@ -54,9 +54,9 @@ export const deleteProduct = createAsyncThunk(
           withCredentials: true,
         },
       );
-      return res.data; // assume backend returns { user: {...}, token: "..." }
+      return res.data;
     } catch (error) {
-      return rejectWithValue(error.response?.data?.message || error.message);
+      return rejectWithValue(error.response?.data?.error || error.message);
     }
   },
 );
@@ -69,7 +69,7 @@ export const getAllProducts = createAsyncThunk(
       const res = await axios.get("http://localhost:5000/api/v1/product/all");
       return res.data;
     } catch (error) {
-      return rejectWithValue(error.response?.data?.message || error.message);
+      return rejectWithValue(error.response?.data?.error || error.message);
     }
   },
 );
@@ -83,7 +83,7 @@ export const getcurrentMonthProducts = createAsyncThunk(
       );
       return res.data.products;
     } catch (error) {
-      return rejectWithValue(error.response?.data?.message || error.message);
+      return rejectWithValue(error.response?.data?.error || error.message);
     }
   },
 );
@@ -95,7 +95,7 @@ export const getProductDetails = createAsyncThunk(
       const res = await axios.get(`http://localhost:5000/api/v1/product/${id}`);
       return res.data.product;
     } catch (error) {
-      return rejectWithValue(error.response?.data?.message || error.message);
+      return rejectWithValue(error.response?.data?.error || error.message);
     }
   },
 );
@@ -111,7 +111,7 @@ export const filterProduct = createAsyncThunk(
       );
       return res.data;
     } catch (error) {
-      return rejectWithValue(error.response?.data?.message || error.message);
+      return rejectWithValue(error.response?.data?.error || error.message);
     }
   },
 );
@@ -126,7 +126,7 @@ export const getCategories = createAsyncThunk(
       );
       return res.data; // Yeh array return karega: ["Electronics", "Books", ...]
     } catch (error) {
-      return rejectWithValue(error.response?.data?.message || error.message);
+      return rejectWithValue(error.response?.data?.error || error.message);
     }
   },
 );

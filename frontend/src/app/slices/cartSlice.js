@@ -12,7 +12,7 @@ export const fetchCart = createAsyncThunk(
       );
       return data.cart; // backend returns { cartItems: [...], totalPrice: ... }
     } catch (error) {
-      return rejectWithValue(error.response?.data?.message || error.message);
+      return rejectWithValue(error.response?.data?.error || error.message);
     }
   },
 );
@@ -29,7 +29,7 @@ export const addToCart = createAsyncThunk(
       );
       return res.data.cart; // return cart object
     } catch (error) {
-      return rejectWithValue(error.response?.data?.message || error.message);
+      return rejectWithValue(error.response?.data?.error || error.message);
     }
   },
 );
@@ -46,7 +46,7 @@ export const updateCart = createAsyncThunk(
       );
       return res.data.updatedCart; // updatedCart from backend
     } catch (error) {
-      return rejectWithValue(error.response?.data?.message || error.message);
+      return rejectWithValue(error.response?.data?.error || error.message);
     }
   },
 );
@@ -62,7 +62,7 @@ export const removeFromCart = createAsyncThunk(
       );
       return res.data.cart; // return updated cart
     } catch (error) {
-      return rejectWithValue(error.response?.data?.message || error.message);
+      return rejectWithValue(error.response?.data?.error || error.message);
     }
   },
 );
@@ -78,7 +78,7 @@ export const clearCart = createAsyncThunk(
       );
       return res.data.cart; // empty cart
     } catch (error) {
-      return rejectWithValue(error.response?.data?.message || error.message);
+      return rejectWithValue(error.response?.data?.error || error.message);
     }
   },
 );

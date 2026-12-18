@@ -9,132 +9,200 @@ import {
   Rating,
 } from "@mui/material";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
+import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import { Link } from "react-router-dom";
-
-//   {
-//     title: "Breed Dry Dog Food",
-//     price: 100,
-//     image: "/pro.png",
-//     rating: 4,
-//     reviews: 35,
-//   },
-//   {
-//     title: "CANON EOS DSLR Camera",
-//     price: 360,
-//     image: "/cam.png",
-//     rating: 5,
-//     reviews: 95,
-//   },
-//   {
-//     title: "ASUS FHD Gaming Laptop",
-//     price: 700,
-//     image: "https://via.placeholder.com/200",
-//     rating: 4,
-//     reviews: 325,
-//   },
-//   {
-//     title: "Curology Product Set",
-//     price: 500,
-//     image: "https://via.placeholder.com/200",
-//     rating: 4,
-//     reviews: 145,
-//   },
-// ];
 
 const ProductCard = ({ product }) => {
   if (!product) return null;
+
   return (
-    <>
-      <Link
-        to={`/product/${product._id}`}
-        style={{ textDecoration: "none", color: "inherit" }}
+    <Link
+      to={`/product/${product._id}`}
+      style={{ textDecoration: "none", color: "inherit" }}
+    >
+      <Card
+        sx={{
+          boxShadow: "0 2px 12px rgba(0,0,0,0.04)",
+          borderRadius: { xs: "12px", md: "16px" },
+          maxWidth: { xs: "100%", sm: 280 },
+          width: "100%",
+          bgcolor: "#ffffff",
+          border: "1px solid rgba(0,0,0,0.04)",
+          transition: "all 0.3s ease",
+          overflow: "hidden",
+          "&:hover": {
+            boxShadow: "0 8px 24px rgba(0,0,0,0.08)",
+            transform: { xs: "none", md: "translateY(-4px)" },
+            "& .add-to-cart": {
+              opacity: 1,
+              transform: "translateY(0)",
+            },
+            "& .product-image": {
+              transform: "scale(1.05)",
+            },
+          },
+        }}
       >
-        <Card
+        {/* Image Section */}
+        <Box
           sx={{
-            boxShadow: "none",
-            borderRadius: 2,
-            maxWidth: 270,
-            bgcolor: "#fff",
-            // "&:hover": {
-            //    boxShadow: 1,
-            //    bgcolor: "black",
-            //    opacity: 1,
-            // },
+            position: "relative",
+            bgcolor: "#f8f8f6",
+            padding: "20px",
+            overflow: "hidden",
           }}
         >
-          {/* Image Section */}
+          {/* Icons */}
           <Box
             sx={{
-              position: "relative",
-              bgcolor: "#f2f2f2",
-              padding: "10px",
+              position: "absolute",
+              right: 12,
+              top: 12,
+              display: "flex",
+              flexDirection: "column",
+              gap: 1,
+              zIndex: 2,
             }}
           >
-            {/* Icons */}
-            <Box
+            <IconButton
+              size="small"
               sx={{
-                position: "absolute",
-                right: 8,
-                top: 8,
-                display: "flex",
-                flexDirection: "column",
-                gap: 1,
-              }}
-            >
-              <IconButton size="small" sx={{ bgcolor: "#fff" }}>
-                <FavoriteBorderIcon fontSize="small" />
-              </IconButton>
-              {/* <IconButton size="small" sx={{ bgcolor: "#fff" }}>
-                      <VisibilityOutlinedIcon fontSize="small" />
-                    </IconButton> */}
-            </Box>
-
-            <CardMedia
-              component="img"
-              image={
-                product.images && product.images.length > 0
-                  ? product.images[0].url
-                  : "/placeholder.png"
-              }
-              alt={product.title}
-              sx={{
-                height: 200,
-                objectFit: "contain",
-              }}
-            />
-          </Box>
-
-          {/* Content */}
-          <CardContent sx={{ px: 0 }}>
-            {/* <Button
-              sx={{
-                display: "none",
+                bgcolor: "#ffffff",
+                boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
+                transition: "all 0.2s ease",
                 "&:hover": {
-                  display: "block",
+                  bgcolor: "#DB4444",
+                  color: "#fff",
+                  transform: "scale(1.1)",
                 },
               }}
             >
-              Add to cart
-            </Button> */}
-            <Typography fontSize={14} fontWeight={600}>
-              {product.title}
-            </Typography>
+              <FavoriteBorderIcon fontSize="small" />
+            </IconButton>
+            <IconButton
+              size="small"
+              sx={{
+                bgcolor: "#ffffff",
+                boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
+                transition: "all 0.2s ease",
+                "&:hover": {
+                  bgcolor: "#1a1a1a",
+                  color: "#fff",
+                  transform: "scale(1.1)",
+                },
+              }}
+            >
+              <VisibilityOutlinedIcon fontSize="small" />
+            </IconButton>
+          </Box>
 
-            <Typography sx={{ color: "#DB4444", fontWeight: 600 }}>
+          <CardMedia
+            className="product-image"
+            component="img"
+            image={
+              product.images && product.images.length > 0
+                ? product.images[0].url
+                : "/placeholder.png"
+            }
+            alt={product.title}
+            sx={{
+              height: { xs: 140, sm: 180 },
+              objectFit: "contain",
+              transition: "transform 0.4s ease",
+            }}
+          />
+
+          {/* Add to Cart Button */}
+          <Box
+            className="add-to-cart"
+            sx={{
+              position: "absolute",
+              bottom: 0,
+              left: 0,
+              right: 0,
+              bgcolor: "#1a1a1a",
+              color: "#fff",
+              textAlign: "center",
+              py: 1.5,
+              fontWeight: 500,
+              fontSize: "0.875rem",
+              cursor: "pointer",
+              opacity: 0,
+              transform: "translateY(100%)",
+              transition: "all 0.3s ease",
+              "&:hover": {
+                bgcolor: "#DB4444",
+              },
+            }}
+          >
+            Add to Cart
+          </Box>
+        </Box>
+
+        {/* Content */}
+        <CardContent sx={{ p: { xs: 1.5, sm: 2.5 } }}>
+          <Typography
+            sx={{
+              fontSize: { xs: "0.8rem", sm: "0.95rem" },
+              fontWeight: 600,
+              color: "#1a1a1a",
+              mb: 0.5,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {product.title}
+          </Typography>
+
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 0.5 }}>
+            <Typography
+              sx={{
+                color: "#DB4444",
+                fontWeight: 700,
+                fontSize: { xs: "0.95rem", sm: "1.1rem" },
+                fontFamily: "'Space Grotesk', sans-serif",
+              }}
+            >
               Rs.{product.price}
             </Typography>
-
-            <Box sx={{ display: "flex", alignItems: "center" }}>
-              {/* <Rating value={product.rating} readOnly size="small" /> */}
-              <Rating sx={{ px: 0 }} value={"4"} readOnly size="small" />
-              <Typography fontSize={12} sx={{ ml: 1 }}>
-                {/* ({product.reviews}) */}
+            {product.originalPrice && (
+              <Typography
+                sx={{
+                  color: "#999",
+                  textDecoration: "line-through",
+                  fontSize: "0.85rem",
+                }}
+              >
+                Rs.{product.originalPrice}
               </Typography>
-            </Box>
-          </CardContent>
-        </Card>
-      </Link>
-    </>
+            )}
+          </Box>
+
+          <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
+            <Rating
+              value={product.rating || 4}
+              readOnly
+              size="small"
+              sx={{
+                "& .MuiRating-iconFilled": {
+                  color: "#FFB800",
+                },
+              }}
+            />
+            <Typography
+              sx={{
+                fontSize: "0.75rem",
+                color: "#999",
+                ml: 0.5,
+              }}
+            >
+              ({product.reviews || 0})
+            </Typography>
+          </Box>
+        </CardContent>
+      </Card>
+    </Link>
   );
 };
 

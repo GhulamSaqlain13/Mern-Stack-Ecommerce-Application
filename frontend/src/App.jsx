@@ -14,11 +14,17 @@ import CancelPage from "./pages/CancelPage";
 import DashboardLayout from "./dashboard/Layout/DashboardLayout";
 import ShopPage from "./pages/ShopPage";
 import ContactPage from "./pages/ContactPage";
+import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
+import TermsOfUsePage from "./pages/TermsOfUsePage";
+import FAQPage from "./pages/FAQPage";
+import WishlistPage from "./pages/WishlistPage";
 import Footer from "./components/Footer";
+import ScrollToTop from "./components/ScrollToTop";
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { getUser } from "./app/slices/userSlice";
 import ProtectedRoute from "./ProtectedRoute";
+import useToastNotification from "./hooks/useToastNotification";
 const AppContent = () => {
   const location = useLocation();
   const hideNavbar =
@@ -28,11 +34,15 @@ const AppContent = () => {
   const hideFooter = location.pathname.startsWith("/dashboard");
   const dispatch = useDispatch();
 
+  // Sync toast notifications with Redux state
+  useToastNotification();
+
   useEffect(() => {
     dispatch(getUser());
   }, [dispatch]);
   return (
     <>
+      <ScrollToTop />
       {!hideNavbar && <Navbar />}
       <Routes>
         {/* Website Routes */}
@@ -58,15 +68,20 @@ const AppContent = () => {
         <Route path="/cancel" element={<CancelPage />} />
         <Route path="/product/:id" element={<ProductDetail />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+        <Route path="/terms-of-use" element={<TermsOfUsePage />} />
+        <Route path="/faq" element={<FAQPage />} />
+        <Route path="/wishlist" element={<WishlistPage />} />
+        <Route path="/account" element={<About />} />
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
-        {/*  Dashboard Route */}
+        {/*  Dashboard Route - Admin Only */}
         <Route
           path="/dashboard/*"
           element={
-            // <ProtectedRoute>
-            <DashboardLayout />
-            // </ProtectedRoute>
+            <ProtectedRoute adminOnly>
+              <DashboardLayout />
+            </ProtectedRoute>
           }
         />
 

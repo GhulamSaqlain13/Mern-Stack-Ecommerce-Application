@@ -6,6 +6,8 @@ import {
   Grid,
   IconButton,
   Typography,
+  Rating,
+  Chip,
 } from "@mui/material";
 import ProductCard from "../components/ProductCard";
 import AddIcon from "@mui/icons-material/Add";
@@ -120,10 +122,32 @@ const ProductDetail = () => {
                   {productDetail?.title}
                 </Typography>
 
-                <Typography color="text.secondary" mt={1}>
-                  ⭐⭐⭐⭐☆ ({productDetail?.numOfReviews || 12} Reviews) |
-                  {productDetail?.stock > 0 ? "In Stock" : "Out of Stock"}
-                </Typography>
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1, mt: 1 }}>
+                  <Rating
+                    value={productDetail?.ratings || 4}
+                    precision={0.5}
+                    readOnly
+                    size="small"
+                    sx={{
+                      "& .MuiRating-iconFilled": {
+                        color: "#FFAD33",
+                      },
+                    }}
+                  />
+                  <Typography color="text.secondary" sx={{ fontSize: "0.875rem" }}>
+                    ({productDetail?.numOfReviews || 12} Reviews)
+                  </Typography>
+                  <Chip
+                    label={productDetail?.stock > 0 ? "In Stock" : "Out of Stock"}
+                    size="small"
+                    sx={{
+                      bgcolor: productDetail?.stock > 0 ? "rgba(71, 180, 134, 0.1)" : "rgba(219, 68, 68, 0.1)",
+                      color: productDetail?.stock > 0 ? "#47B486" : "#DB4444",
+                      fontWeight: 500,
+                      fontSize: "0.75rem",
+                    }}
+                  />
+                </Box>
 
                 <Typography
                   variant="h5"

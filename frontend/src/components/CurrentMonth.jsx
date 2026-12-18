@@ -1,5 +1,4 @@
 import { Box, Typography, Grid, Button, Container } from "@mui/material";
-import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import ProductCard from "./ProductCard";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -25,6 +24,7 @@ const CurrentMonth = () => {
     }
     dispatch(getcurrentMonthProducts());
   }, [dispatch, error]);
+
   const handleNavigate = () => {
     navigateTo("/shop");
   };
@@ -32,28 +32,56 @@ const CurrentMonth = () => {
   return (
     <>
       {loading ? (
-        // <Loader />
-        <p>loading...</p>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            minHeight: "300px",
+            backgroundColor: "#ffffff",
+          }}
+        >
+          <Typography sx={{ color: "#666" }}>Loading...</Typography>
+        </Box>
       ) : error ? (
-        <p>{error?.data?.message || error.error}</p>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            minHeight: "200px",
+          }}
+        >
+          <Typography sx={{ color: "#DB4444" }}>
+            {error?.data?.message || error.error}
+          </Typography>
+        </Box>
       ) : (
-        <Box paddingTop={8}>
+        <Box sx={{ py: 8, backgroundColor: "#ffffff" }}>
           <Container maxWidth="xl">
             <Box sx={{ maxWidth: "1200px", mx: "auto" }}>
-              {/*Header Section*/}
-              <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+              {/* Header Section */}
+              <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
                 <Box
                   sx={{
-                    width: 15,
-                    height: 30,
+                    width: 4,
+                    height: 32,
                     bgcolor: "#DB4444",
-                    borderRadius: 1,
+                    borderRadius: "2px",
                   }}
-                ></Box>
-                <Typography sx={{ color: "#DB4444", fontWeight: 600 }}>
+                />
+                <Typography
+                  sx={{
+                    color: "#DB4444",
+                    fontWeight: 600,
+                    fontSize: "0.9rem",
+                    letterSpacing: "0.05em",
+                  }}
+                >
                   This Month
                 </Typography>
               </Box>
+
               {/* Title + Button */}
               <Box
                 sx={{
@@ -61,28 +89,46 @@ const CurrentMonth = () => {
                   justifyContent: "space-between",
                   alignItems: "center",
                   mt: 2,
+                  mb: 4,
                 }}
               >
-                <Typography variant="h5" fontWeight={700}>
+                <Typography
+                  variant="h4"
+                  sx={{
+                    fontFamily: "'Space Grotesk', sans-serif",
+                    fontWeight: 700,
+                    color: "#1a1a1a",
+                    letterSpacing: "-0.01em",
+                  }}
+                >
                   Best Selling Products
                 </Typography>
-                <Box>
-                  <Button
-                    onClick={handleNavigate}
-                    sx={{
-                      bgcolor: "#DB4444",
-
-                      borderRadius: 1,
-                      color: "white",
-                      "&:hover": { bgcolor: "#c0392b" },
-                    }}
-                  >
-                    View All
-                  </Button>
-                </Box>
+                <Button
+                  onClick={handleNavigate}
+                  variant="contained"
+                  sx={{
+                    bgcolor: "#DB4444",
+                    color: "#fff",
+                    px: 3.5,
+                    py: 1.25,
+                    borderRadius: "10px",
+                    fontWeight: 600,
+                    fontSize: "0.875rem",
+                    boxShadow: "0 4px 12px rgba(219,68,68,0.25)",
+                    transition: "all 0.3s ease",
+                    "&:hover": {
+                      bgcolor: "#c23b3b",
+                      transform: "translateY(-2px)",
+                      boxShadow: "0 6px 16px rgba(219,68,68,0.35)",
+                    },
+                  }}
+                >
+                  View All
+                </Button>
               </Box>
+
               {/* Products Grid */}
-              <Grid container spacing={4} mt={3}>
+              <Grid container spacing={3}>
                 {products?.slice(0, 4).map((product, index) => (
                   <Grid size={{ xs: 12, sm: 6, md: 3 }} key={index}>
                     <ProductCard product={product} />

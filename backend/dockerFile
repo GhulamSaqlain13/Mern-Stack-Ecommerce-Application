@@ -1,0 +1,38 @@
+# Step 1: Use Node.js version 22 with Alpine Linux
+# Alpine is a lightweight Linux distribution.
+# This image already contains Node.js and npm.
+FROM node:22-alpine
+
+# Step 2: Set /app as the working directory inside the container.
+# All following commands will run relative to this directory.
+# Docker creates /app if it does not already exist.
+WORKDIR /app
+
+# Step 3: Copy package.json and package-lock.json
+# from your local project into the /app directory.
+# We copy these first to improve Docker build caching.
+COPY package*.json ./
+
+# Step 4: Install dependencies using npm ci.
+# npm ci installs exact versions from package-lock.json.
+# --omit=dev skips devDependencies like nodemon.
+# It is suitable for production installations.
+RUN npm ci --omit=dev
+
+# Step 5: Copy the remaining project files into /app.
+# Use a .dockerignore file to exclude node_modules,
+# .env, .git and other unnecessary files.
+COPY . .
+
+# Step 6: Set the Node.js environment to production.
+# Your application can read it using process.env.NODE_ENV.
+ENV NODE_ENV=production
+
+# Step 7: Document that the application uses port 5000.
+# EXPOSE does not publish the port to your computer.
+EXPOSE 5000
+
+# Step 8: Start your Node.js application.
+# This executes the "start" script in package.json.
+# CMD runs when the container starts, not during build.
+CMD ["npm", "start"]

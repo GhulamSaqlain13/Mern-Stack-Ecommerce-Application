@@ -8,10 +8,17 @@ export const fetchAnalyticStats = createAsyncThunk(
     try {
       const res = await axios.get(
         "http://localhost:5000/api/v1/dashboard/stats",
+        {
+          withCredentials: true,
+          timeout: 10000, // 10 second timeout
+        }
       );
       return res.data;
     } catch (error) {
-      return rejectWithValue(error.response.data);
+      if (error.code === "ECONNABORTED" || error.code === "ERR_NETWORK") {
+        return rejectWithValue("Server not responding. Please check if backend is running.");
+      }
+      return rejectWithValue(error.response?.data?.error || error.message);
     }
   },
 );

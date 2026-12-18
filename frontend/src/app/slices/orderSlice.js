@@ -16,7 +16,7 @@ export const createCheckoutSession = createAsyncThunk(
 
       return res.data;
     } catch (error) {
-      return rejectWithValue(error.response.data);
+      return rejectWithValue(error.response?.data?.error || error.message);
     }
   },
 );
@@ -33,7 +33,7 @@ export const fetchOrders = createAsyncThunk(
       );
       return data.orders;
     } catch (error) {
-      return thunkAPI.rejectWithValue(error.response.data.message);
+      return thunkAPI.rejectWithValue(error.response?.data?.error || error.message);
     }
   },
 );
@@ -74,7 +74,7 @@ const orderSlice = createSlice({
       })
       .addCase(createCheckoutSession.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.payload?.message;
+        state.error = action.payload;
       });
   },
 });

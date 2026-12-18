@@ -5,13 +5,13 @@ const productSchema = new mongoose.Schema(
     title: {
       type: String,
       required: true,
-      minLength: [3, "Title must cotain at least 3 characters."],
-      maxLength: [32, "Title cannot exceed 100 characters."],
+      minLength: [3, "Title must contain at least 3 characters."],
+      maxLength: [32, "Title cannot exceed 32 characters."],
     },
     description: {
       type: String,
       required: true,
-      minLength: [8, "Description must cotain at least 10 characters."],
+      minLength: [10, "Description must contain at least 10 characters."],
       maxLength: [500, "Description cannot exceed 500 characters."],
     },
     price: {

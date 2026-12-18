@@ -74,16 +74,15 @@ const Login = () => {
           xs: 12,
           md: 6,
         }}
-        // elevation={3}
         sx={{
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          p: 4,
+          p: { xs: 3, md: 4 },
         }}
       >
         <Box sx={{ width: "100%", maxWidth: 400 }}>
-          <Typography variant="h4" fontWeight="bold" gutterBottom>
+          <Typography variant="h4" fontWeight="bold" gutterBottom sx={{ fontSize: { xs: "1.75rem", md: "2.125rem" } }}>
             Log in
           </Typography>
           <Typography variant="body2" sx={{ mb: 3, color: "gray" }}>

@@ -53,7 +53,7 @@ export const logOutUser = createAsyncThunk(
       });
       return res.data;
     } catch (error) {
-      return rejectWithValue(error.res?.data?.message || error.message);
+      return rejectWithValue(error.response?.data?.error || error.message);
     }
   },
 );
@@ -65,13 +65,18 @@ export const getUser = createAsyncThunk(
     try {
       const res = await axios.get("http://localhost:5000/api/v1/user/profile", {
         withCredentials: true,
+        timeout: 5000, // 5 second timeout
       });
       return res.data;
     } catch (error) {
+      // Handle all error types - network, timeout, 401, etc.
+      if (error.code === "ECONNABORTED" || error.code === "ERR_NETWORK") {
+        return rejectWithValue(null); // Network/timeout error - treat as not logged in
+      }
       if (error.response?.status === 401) {
         return rejectWithValue(null); // user not logged in
       }
-      return rejectWithValue(error.response?.data?.message || error.message);
+      return rejectWithValue(error.response?.data?.error || error.message);
     }
   },
 );
@@ -79,10 +84,11 @@ export const getUser = createAsyncThunk(
 //  Initial State
 const initialState = {
   isAuthenticated: false,
-  loading: false,
+  loading: false, // Changed to false - authChecked handles initial state
   user: null,
   error: null,
   message: null,
+  authChecked: false, // Track if initial auth check is done
 };
 
 // Slice
@@ -93,6 +99,9 @@ export const userSlice = createSlice({
     clearError: (state) => {
       state.error = null;
     },
+    clearMessage: (state) => {
+      state.message = null;
+    },
   },
   extraReducers: (builder) => {
     // Register
@@ -101,19 +110,21 @@ export const userSlice = createSlice({
       state.user = null;
       state.isAuthenticated = false;
       state.error = null;
+      state.message = null;
     });
     builder.addCase(registerUser.fulfilled, (state, action) => {
       state.loading = false;
-      state.user = action.payload.user; // assuming backend sends { user: {...} }
+      state.user = action.payload.user;
       state.isAuthenticated = true;
       state.error = null;
+      state.message = "Registration successful! Welcome!";
     });
     builder.addCase(registerUser.rejected, (state, action) => {
       state.loading = false;
       state.user = null;
       state.isAuthenticated = false;
-      // state.error = action.payload.user;
       state.error = action.payload;
+      state.message = null;
     });
 
     // Login
@@ -122,43 +133,58 @@ export const userSlice = createSlice({
       state.user = null;
       state.isAuthenticated = false;
       state.error = null;
+      state.message = null;
     });
     builder.addCase(loginUser.fulfilled, (state, action) => {
       state.loading = false;
       state.user = action.payload.user;
       state.isAuthenticated = true;
       state.error = null;
+      state.message = "Login successful!";
     });
     builder.addCase(loginUser.rejected, (state, action) => {
       state.loading = false;
       state.user = null;
       state.isAuthenticated = false;
-      // state.error = action.payload.user;
-
       state.error = action.payload;
+      state.message = null;
     });
 
     //  Logout
+    builder.addCase(logOutUser.pending, (state) => {
+      state.loading = true;
+    });
     builder.addCase(logOutUser.fulfilled, (state) => {
       state.loading = false;
       state.user = null;
       state.isAuthenticated = false;
       state.error = null;
+      state.message = "Logged out successfully!";
     });
     builder.addCase(logOutUser.rejected, (state, action) => {
       state.loading = false;
-      state.error = action.payload; // preserve previous user if logout failed
+      state.error = action.payload;
     });
 
     // get User
-      builder.addCase(getUser.fulfilled, (state, action) => {
+    builder.addCase(getUser.pending, (state) => {
+      state.loading = true;
+    });
+    builder.addCase(getUser.fulfilled, (state, action) => {
       state.loading = false;
-      state.user = action.payload.user; // assuming backend sends { user: {...} }
+      state.user = action.payload.user;
       state.isAuthenticated = true;
       state.error = null;
+      state.authChecked = true;
     });
-    },
+    builder.addCase(getUser.rejected, (state) => {
+      state.loading = false;
+      state.user = null;
+      state.isAuthenticated = false;
+      state.authChecked = true;
+    });
+  },
 });
 
-export const { clearError } = userSlice.actions;
+export const { clearError, clearMessage } = userSlice.actions;
 export default userSlice.reducer;
