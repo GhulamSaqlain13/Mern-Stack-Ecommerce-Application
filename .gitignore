@@ -14,9 +14,13 @@ Dockerfile*
 # Nginx
 nginx/
 nginx.conf
+frontend/nginx.conf
+backend/nginx.conf
 
-# Documentation
+# Documentation (exclude README)
 *.md
+!README.md
+!readme.md
 
 # Logs
 logs/
