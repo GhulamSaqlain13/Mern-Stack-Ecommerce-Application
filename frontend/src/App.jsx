@@ -42,30 +42,26 @@ const AppContent = () => {
       <ScrollToTop />
       {!hideNavbar && <Navbar />}
       <Routes>
-        {/* Website Routes */}
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/shop" element={<ShopPage />} />
-        <Route
-          path="/cart"
-          element={
-            <ProtectedRoute>
-              <CartPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route path="/success" element={<SuccessPage />} />
-        <Route path="/cancel" element={<CancelPage />} />
-        <Route path="/product/:id" element={<ProductDetail />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-        <Route path="/terms-of-use" element={<TermsOfUsePage />} />
-        <Route path="/faq" element={<FAQPage />} />
-        <Route path="/wishlist" element={<WishlistPage />} />
-        <Route path="/account" element={<About />} />
+        {/* Public Routes - No login required */}
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
-        {/*  Dashboard Route - Admin Only */}
+
+        {/* Protected Routes - Login required */}
+        <Route path="/" element={<ProtectedRoute><Home /></ProtectedRoute>} />
+        <Route path="/about" element={<ProtectedRoute><About /></ProtectedRoute>} />
+        <Route path="/shop" element={<ProtectedRoute><ShopPage /></ProtectedRoute>} />
+        <Route path="/cart" element={<ProtectedRoute><CartPage /></ProtectedRoute>} />
+        <Route path="/success" element={<ProtectedRoute><SuccessPage /></ProtectedRoute>} />
+        <Route path="/cancel" element={<ProtectedRoute><CancelPage /></ProtectedRoute>} />
+        <Route path="/product/:id" element={<ProtectedRoute><ProductDetail /></ProtectedRoute>} />
+        <Route path="/contact" element={<ProtectedRoute><ContactPage /></ProtectedRoute>} />
+        <Route path="/privacy-policy" element={<ProtectedRoute><PrivacyPolicyPage /></ProtectedRoute>} />
+        <Route path="/terms-of-use" element={<ProtectedRoute><TermsOfUsePage /></ProtectedRoute>} />
+        <Route path="/faq" element={<ProtectedRoute><FAQPage /></ProtectedRoute>} />
+        <Route path="/wishlist" element={<ProtectedRoute><WishlistPage /></ProtectedRoute>} />
+        <Route path="/account" element={<ProtectedRoute><About /></ProtectedRoute>} />
+
+        {/* Dashboard Route - Admin Only */}
         <Route
           path="/dashboard/*"
           element={
