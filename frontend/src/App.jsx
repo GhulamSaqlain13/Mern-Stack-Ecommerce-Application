@@ -31,7 +31,10 @@ const AppContent = () => {
     location.pathname.startsWith("/dashboard") ||
     location.pathname === "/login" ||
     location.pathname === "/register";
-  const hideFooter = location.pathname.startsWith("/dashboard");
+  const hideFooter =
+    location.pathname.startsWith("/dashboard") ||
+    location.pathname === "/login" ||
+    location.pathname === "/register";
   const dispatch = useDispatch();
 
   // Sync toast notifications with Redux state
@@ -46,14 +49,7 @@ const AppContent = () => {
       {!hideNavbar && <Navbar />}
       <Routes>
         {/* Website Routes */}
-        <Route
-          path="/"
-          element={
-            <ProtectedRoute>
-              <Home />
-            </ProtectedRoute>
-          }
-        />
+        <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/shop" element={<ShopPage />} />
         <Route

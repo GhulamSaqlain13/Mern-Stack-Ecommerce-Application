@@ -1,20 +1,23 @@
 import React from "react";
-import { Box, Grid, TextField, Button, Typography } from "@mui/material";
-import { Link, useNavigate } from "react-router-dom";
+import { Box, Grid, TextField, Button, Typography, CircularProgress } from "@mui/material";
+import { Link, useNavigate, Navigate, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { loginUser, clearError } from "../app/slices/userSlice";
-import { toast } from "react-toastify";
+import { loginUser } from "../app/slices/userSlice";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const { isAuthenticated, loading, error } = useSelector(
+  const { isAuthenticated, authChecked } = useSelector(
     (state) => state.user,
   );
   const dispatch = useDispatch();
   const navigateTo = useNavigate();
+  const location = useLocation();
+
+  // Get the redirect path from state or default to home
+  const from = location.state?.from?.pathname || "/";
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -27,18 +30,34 @@ const Login = () => {
 
     dispatch(loginUser(formData));
   };
-  useEffect(() => {
-    console.log("isAuthenticated:", isAuthenticated, "error:", error);
-    if (error) {
-      toast.error(error);
-      dispatch(clearError());
-    }
 
-    if (isAuthenticated) {
-      navigateTo("/");
-      toast.success("User logged In successfully");
+  useEffect(() => {
+    if (isAuthenticated && authChecked) {
+      navigateTo(from, { replace: true });
     }
-  }, [error, isAuthenticated, navigateTo, dispatch]);
+  }, [isAuthenticated, authChecked, navigateTo, from]);
+
+  // Show loading while checking auth status
+  if (!authChecked) {
+    return (
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          minHeight: "100vh",
+          bgcolor: "#faf9f5",
+        }}
+      >
+        <CircularProgress sx={{ color: "#DB4444" }} />
+      </Box>
+    );
+  }
+
+  // Redirect if already authenticated
+  if (isAuthenticated) {
+    return <Navigate to={from} replace />;
+  }
 
   return (
     <Grid container sx={{ minHeight: "100vh" }}>

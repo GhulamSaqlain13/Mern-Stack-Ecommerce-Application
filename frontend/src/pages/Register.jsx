@@ -6,21 +6,19 @@ import {
   Button,
   Typography,
   Divider,
+  CircularProgress,
 } from "@mui/material";
 import GoogleIcon from "@mui/icons-material/Google";
 import { useDispatch, useSelector } from "react-redux";
-import { Link, useNavigate } from "react-router-dom";
-import { registerUser, clearError } from "../app/slices/userSlice";
-import Loader from "../components/Loader";
-import Message from "../components/Message";
-import { toast } from "react-toastify";
+import { Link, useNavigate, Navigate } from "react-router-dom";
+import { registerUser } from "../app/slices/userSlice";
 
 const Register = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const { isAuthenticated, loading, error } = useSelector(
+  const { isAuthenticated, loading, authChecked } = useSelector(
     (state) => state.user,
   );
   const dispatch = useDispatch();
@@ -38,18 +36,34 @@ const Register = () => {
 
     dispatch(registerUser(formData));
   };
-  useEffect(() => {
-    console.log("isAuthenticated:", isAuthenticated, "error:", error);
-    if (error) {
-      toast.error(error);
-      dispatch(clearError());
-    }
 
-    if (isAuthenticated) {
+  useEffect(() => {
+    if (isAuthenticated && authChecked) {
       navigateTo("/");
-      toast.success("User registered successfully!");
     }
-  }, [error, isAuthenticated, navigateTo, dispatch]);
+  }, [isAuthenticated, authChecked, navigateTo]);
+
+  // Show loading while checking auth status
+  if (!authChecked) {
+    return (
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          minHeight: "100vh",
+          bgcolor: "#faf9f5",
+        }}
+      >
+        <CircularProgress sx={{ color: "#DB4444" }} />
+      </Box>
+    );
+  }
+
+  // Redirect if already authenticated
+  if (isAuthenticated) {
+    return <Navigate to="/" replace />;
+  }
   return (
     <Grid container sx={{ minHeight: "100vh" }}>
       {/* LEFT SIDE IMAGE */}
