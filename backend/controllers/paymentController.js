@@ -20,11 +20,11 @@ export const createCheckoutSession = async (req, res) => {
 
     const lineItems = cart.cartItems.map((item) => ({
       price_data: {
-        currency: "pkr",
+        currency: "usd",
         product_data: {
           name: item.productId.title,
         },
-        unit_amount: item.price * 100,
+        unit_amount: Math.round(item.price * 100), // price in cents
       },
       quantity: item.quantity,
     }));
