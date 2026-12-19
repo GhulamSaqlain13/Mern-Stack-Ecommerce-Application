@@ -66,15 +66,36 @@ export const getUser = createAsyncThunk(
   },
 );
 
-//  Initial State
-const initialState = {
-  isAuthenticated: false,
-  loading: false,
-  user: null,
-  error: null,
-  message: null,
-  authChecked: false,
+// Check localStorage for persisted auth state
+const getInitialState = () => {
+  try {
+    const savedUser = localStorage.getItem("user");
+    if (savedUser) {
+      const user = JSON.parse(savedUser);
+      return {
+        isAuthenticated: true,
+        loading: false,
+        user,
+        error: null,
+        message: null,
+        authChecked: false, // Still verify with server
+      };
+    }
+  } catch (e) {
+    localStorage.removeItem("user");
+  }
+  return {
+    isAuthenticated: false,
+    loading: false,
+    user: null,
+    error: null,
+    message: null,
+    authChecked: false,
+  };
 };
+
+//  Initial State
+const initialState = getInitialState();
 
 // Slice
 export const userSlice = createSlice({
@@ -104,6 +125,8 @@ export const userSlice = createSlice({
       state.authChecked = true;
       state.error = null;
       state.message = "Registration successful! Welcome!";
+      // Persist user to localStorage
+      localStorage.setItem("user", JSON.stringify(action.payload.user));
     });
     builder.addCase(registerUser.rejected, (state, action) => {
       state.loading = false;
@@ -128,6 +151,8 @@ export const userSlice = createSlice({
       state.authChecked = true;
       state.error = null;
       state.message = "Login successful!";
+      // Persist user to localStorage
+      localStorage.setItem("user", JSON.stringify(action.payload.user));
     });
     builder.addCase(loginUser.rejected, (state, action) => {
       state.loading = false;
@@ -147,6 +172,8 @@ export const userSlice = createSlice({
       state.isAuthenticated = false;
       state.error = null;
       state.message = "Logged out successfully!";
+      // Clear localStorage
+      localStorage.removeItem("user");
     });
     builder.addCase(logOutUser.rejected, (state, action) => {
       state.loading = false;
@@ -163,12 +190,16 @@ export const userSlice = createSlice({
       state.isAuthenticated = true;
       state.error = null;
       state.authChecked = true;
+      // Persist user to localStorage
+      localStorage.setItem("user", JSON.stringify(action.payload.user));
     });
     builder.addCase(getUser.rejected, (state) => {
       state.loading = false;
       state.user = null;
       state.isAuthenticated = false;
       state.authChecked = true;
+      // Clear localStorage on auth failure
+      localStorage.removeItem("user");
     });
   },
 });
