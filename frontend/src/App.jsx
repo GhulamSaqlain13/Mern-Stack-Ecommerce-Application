@@ -20,10 +20,8 @@ import FAQPage from "./pages/FAQPage";
 import WishlistPage from "./pages/WishlistPage";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
-import { useEffect } from "react";
-import { useDispatch } from "react-redux";
-import { getUser } from "./app/slices/userSlice";
 import ProtectedRoute from "./ProtectedRoute";
+import AuthProvider from "./components/AuthProvider";
 import useToastNotification from "./hooks/useToastNotification";
 const AppContent = () => {
   const location = useLocation();
@@ -35,14 +33,10 @@ const AppContent = () => {
     location.pathname.startsWith("/dashboard") ||
     location.pathname === "/login" ||
     location.pathname === "/register";
-  const dispatch = useDispatch();
 
   // Sync toast notifications with Redux state
   useToastNotification();
 
-  useEffect(() => {
-    dispatch(getUser());
-  }, [dispatch]);
   return (
     <>
       <ScrollToTop />
@@ -92,7 +86,9 @@ const AppContent = () => {
 function App() {
   return (
     <BrowserRouter>
-      <AppContent />
+      <AuthProvider>
+        <AppContent />
+      </AuthProvider>
     </BrowserRouter>
   );
 }

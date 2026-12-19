@@ -1,32 +1,12 @@
 import { useSelector } from "react-redux";
 import { Navigate, useLocation } from "react-router-dom";
-import { Box, CircularProgress, Typography } from "@mui/material";
 
 const ProtectedRoute = ({ children, adminOnly = false }) => {
-  const { isAuthenticated, loading, authChecked, user } = useSelector(
-    (state) => state.user
-  );
+  const { isAuthenticated, user } = useSelector((state) => state.user);
   const location = useLocation();
 
-  // Show loading spinner only while initial auth check is pending
-  if (!authChecked) {
-    return (
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          minHeight: "60vh",
-          gap: 2,
-          bgcolor: "#faf9f5",
-        }}
-      >
-        <CircularProgress sx={{ color: "#DB4444" }} />
-        <Typography sx={{ color: "#666" }}>Checking authentication...</Typography>
-      </Box>
-    );
-  }
+  // AuthProvider already handles the loading state
+  // At this point, authChecked is always true
 
   // Redirect to login if not authenticated
   if (!isAuthenticated) {

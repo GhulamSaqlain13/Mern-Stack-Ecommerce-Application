@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import {
   Box,
   Grid,
@@ -6,11 +6,10 @@ import {
   Button,
   Typography,
   Divider,
-  CircularProgress,
 } from "@mui/material";
 import GoogleIcon from "@mui/icons-material/Google";
 import { useDispatch, useSelector } from "react-redux";
-import { Link, useNavigate, Navigate } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import { registerUser } from "../app/slices/userSlice";
 
 const Register = () => {
@@ -18,49 +17,16 @@ const Register = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const { isAuthenticated, loading, authChecked } = useSelector(
-    (state) => state.user,
-  );
+  const { isAuthenticated, loading } = useSelector((state) => state.user);
   const dispatch = useDispatch();
-  const navigateTo = useNavigate();
 
   const handleRegister = (e) => {
     e.preventDefault();
-
-    const formData = {
-      name,
-      email,
-      password,
-    };
-    console.log(formData);
-
+    const formData = { name, email, password };
     dispatch(registerUser(formData));
   };
 
-  useEffect(() => {
-    if (isAuthenticated && authChecked) {
-      navigateTo("/");
-    }
-  }, [isAuthenticated, authChecked, navigateTo]);
-
-  // Show loading while checking auth status
-  if (!authChecked) {
-    return (
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          minHeight: "100vh",
-          bgcolor: "#faf9f5",
-        }}
-      >
-        <CircularProgress sx={{ color: "#DB4444" }} />
-      </Box>
-    );
-  }
-
-  // Redirect if already authenticated
+  // Redirect if already authenticated (AuthProvider ensures authChecked is true)
   if (isAuthenticated) {
     return <Navigate to="/" replace />;
   }

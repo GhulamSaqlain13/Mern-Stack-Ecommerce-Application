@@ -1,7 +1,7 @@
 import React from "react";
-import { Box, Grid, TextField, Button, Typography, CircularProgress } from "@mui/material";
-import { Link, useNavigate, Navigate, useLocation } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { Box, Grid, TextField, Button, Typography } from "@mui/material";
+import { Link, Navigate, useLocation } from "react-router-dom";
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { loginUser } from "../app/slices/userSlice";
 
@@ -9,11 +9,8 @@ const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const { isAuthenticated, authChecked } = useSelector(
-    (state) => state.user,
-  );
+  const { isAuthenticated, loading } = useSelector((state) => state.user);
   const dispatch = useDispatch();
-  const navigateTo = useNavigate();
   const location = useLocation();
 
   // Get the redirect path from state or default to home
@@ -21,40 +18,11 @@ const Login = () => {
 
   const handleLogin = (e) => {
     e.preventDefault();
-
-    const formData = {
-      email,
-      password,
-    };
-    console.log(formData);
-
+    const formData = { email, password };
     dispatch(loginUser(formData));
   };
 
-  useEffect(() => {
-    if (isAuthenticated && authChecked) {
-      navigateTo(from, { replace: true });
-    }
-  }, [isAuthenticated, authChecked, navigateTo, from]);
-
-  // Show loading while checking auth status
-  if (!authChecked) {
-    return (
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          minHeight: "100vh",
-          bgcolor: "#faf9f5",
-        }}
-      >
-        <CircularProgress sx={{ color: "#DB4444" }} />
-      </Box>
-    );
-  }
-
-  // Redirect if already authenticated
+  // Redirect if already authenticated (AuthProvider ensures authChecked is true)
   if (isAuthenticated) {
     return <Navigate to={from} replace />;
   }
@@ -130,6 +98,7 @@ const Login = () => {
             <Button
               type="submit"
               fullWidth
+              disabled={loading}
               variant="contained"
               sx={{
                 mt: 3,
@@ -140,7 +109,7 @@ const Login = () => {
                 },
               }}
             >
-              Login
+              {loading ? "Logging in..." : "Login"}
             </Button>
 
             <Typography variant="body2" align="center" sx={{ mt: 3 }}>
