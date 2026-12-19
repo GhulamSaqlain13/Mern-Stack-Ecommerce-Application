@@ -24,12 +24,14 @@ export const registerUser = async (req, res) => {
     });
     // generate JWT token and set it in cookie
     const token = user.getJWTToken();
+    const isProduction = process.env.NODE_ENV === "production";
     res.cookie("token", token, {
       expires: new Date(
         Date.now() + process.env.COOKIE_EXPIRE * 24 * 60 * 60 * 1000,
       ),
       httpOnly: true,
-      sameSite: "strict",
+      secure: isProduction,
+      sameSite: isProduction ? "none" : "strict",
     });
 
     res.status(201).json({
@@ -68,12 +70,14 @@ export const loginUser = async (req, res) => {
     }
     // generate JWT token and set it in cookie
     const token = user.getJWTToken();
+    const isProduction = process.env.NODE_ENV === "production";
     res.cookie("token", token, {
       expires: new Date(
         Date.now() + process.env.COOKIE_EXPIRE * 24 * 60 * 60 * 1000,
       ),
       httpOnly: true,
-      sameSite: "strict",
+      secure: isProduction,
+      sameSite: isProduction ? "none" : "strict",
     });
     res
       .status(200)
@@ -86,11 +90,12 @@ export const loginUser = async (req, res) => {
 
 export const logoutUser = async (req, res) => {
   try {
+    const isProduction = process.env.NODE_ENV === "production";
     res.cookie("token", "", {
-      // expires: new Date(Date.now()),
       expires: new Date(0),
       httpOnly: true,
-      sameSite: "strict",
+      secure: isProduction,
+      sameSite: isProduction ? "none" : "strict",
     });
     res
       .status(200)
