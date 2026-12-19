@@ -101,6 +101,7 @@ export const userSlice = createSlice({
       state.loading = false;
       state.user = action.payload.user;
       state.isAuthenticated = true;
+      state.authChecked = true;
       state.error = null;
       state.message = "Registration successful! Welcome!";
     });
@@ -124,6 +125,7 @@ export const userSlice = createSlice({
       state.loading = false;
       state.user = action.payload.user;
       state.isAuthenticated = true;
+      state.authChecked = true;
       state.error = null;
       state.message = "Login successful!";
     });
