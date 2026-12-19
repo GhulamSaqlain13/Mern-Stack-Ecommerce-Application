@@ -13,11 +13,12 @@ import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { addToCart } from "../app/slices/cartSlice";
-import { toast } from "react-toastify";
+import { useToast } from "../context/ToastContext";
 
 const ProductCard = ({ product }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const toast = useToast();
   const { isAuthenticated } = useSelector((state) => state.user);
 
   if (!product) return null;

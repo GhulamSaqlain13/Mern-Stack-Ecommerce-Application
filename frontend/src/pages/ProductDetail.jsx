@@ -18,7 +18,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { getAllProducts, getProductDetails, clearError } from "../app/slices/productSlice";
 import { addToCart } from "../app/slices/cartSlice";
 import { useParams, useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
+import { useToast } from "../context/ToastContext";
 import Loader from "../components/Loader";
 const ProductDetail = () => {
   const [selectedImage, setSelectedImage] = useState(null);
@@ -26,6 +26,7 @@ const ProductDetail = () => {
 
   const dispatch = useDispatch();
   const navigateTo = useNavigate();
+  const toast = useToast();
   const { id } = useParams();
   const { productDetail, loading, error } = useSelector(
     (state) => state.products,

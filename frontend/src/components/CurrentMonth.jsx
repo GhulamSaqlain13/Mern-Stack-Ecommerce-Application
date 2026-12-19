@@ -8,11 +8,12 @@ import {
 import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import Loader from "./Loader";
-import { toast } from "react-toastify";
+import { useToast } from "../context/ToastContext";
 
 const CurrentMonth = () => {
   const dispatch = useDispatch();
   const navigateTo = useNavigate();
+  const toast = useToast();
 
   // Access the products state from Redux
   const { products, loading, error } = useSelector((state) => state.products);

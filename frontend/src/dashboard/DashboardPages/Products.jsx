@@ -33,7 +33,7 @@ import {
   clearMessage,
 } from "../../app/slices/productSlice";
 
-import { toast } from "react-toastify";
+import { useToast } from "../../context/ToastContext";
 import Loader from "../../components/Loader";
 
 const PlusIcon = () => (
@@ -63,6 +63,7 @@ const Products = () => {
   const [isEdit, setIsEdit] = useState(false);
 
   const dispatch = useDispatch();
+  const toast = useToast();
 
   const { products, loading, error, message } = useSelector(
     (state) => state.products

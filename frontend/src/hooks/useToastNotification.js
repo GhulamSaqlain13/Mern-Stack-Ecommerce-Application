@@ -1,13 +1,13 @@
 import { useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { toast } from "react-toastify";
+import { useToast } from "../context/ToastContext";
 import { clearError, clearMessage } from "../app/slices/userSlice";
 import { clearError as clearProductError } from "../app/slices/productSlice";
 import { clearError as clearCartError } from "../app/slices/cartSlice";
-// Note: orderSlice may not have clearError - handle gracefully
 
 const useToastNotification = () => {
   const dispatch = useDispatch();
+  const toast = useToast();
 
   // User state
   const { error: userError, message: userMessage } = useSelector(
@@ -32,10 +32,9 @@ const useToastNotification = () => {
       shownMessages.current.add(userError);
       toast.error(userError);
       dispatch(clearError());
-      // Clear from tracking after a delay
       setTimeout(() => shownMessages.current.delete(userError), 3000);
     }
-  }, [userError, dispatch]);
+  }, [userError, dispatch, toast]);
 
   // User success message
   useEffect(() => {
@@ -45,7 +44,7 @@ const useToastNotification = () => {
       dispatch(clearMessage());
       setTimeout(() => shownMessages.current.delete(userMessage), 3000);
     }
-  }, [userMessage, dispatch]);
+  }, [userMessage, dispatch, toast]);
 
   // Product error
   useEffect(() => {
@@ -55,7 +54,7 @@ const useToastNotification = () => {
       dispatch(clearProductError());
       setTimeout(() => shownMessages.current.delete(productError), 3000);
     }
-  }, [productError, dispatch]);
+  }, [productError, dispatch, toast]);
 
   // Cart error
   useEffect(() => {
@@ -65,16 +64,16 @@ const useToastNotification = () => {
       dispatch(clearCartError());
       setTimeout(() => shownMessages.current.delete(cartError), 3000);
     }
-  }, [cartError, dispatch]);
+  }, [cartError, dispatch, toast]);
 
-  // Order error (no clearError in orderSlice, just show toast)
+  // Order error
   useEffect(() => {
     if (orderError && !shownMessages.current.has(orderError)) {
       shownMessages.current.add(orderError);
       toast.error(orderError);
       setTimeout(() => shownMessages.current.delete(orderError), 3000);
     }
-  }, [orderError]);
+  }, [orderError, toast]);
 };
 
 export default useToastNotification;

@@ -12,7 +12,7 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { getAllProducts, clearError } from "../app/slices/productSlice";
-import { toast } from "react-toastify";
+import { useToast } from "../context/ToastContext";
 import ProductCard from "../components/ProductCard";
 import Loader from "../components/Loader";
 
@@ -20,6 +20,7 @@ const ProductsPage = () => {
   const dispatch = useDispatch();
   const navigateTo = useNavigate();
   const location = useLocation();
+  const toast = useToast();
 
   const handleNavigate = () => {
     navigateTo("/shop");

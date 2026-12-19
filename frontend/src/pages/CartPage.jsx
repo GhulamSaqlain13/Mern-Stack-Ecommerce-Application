@@ -20,7 +20,7 @@ import {
 } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
 import Loader from "../components/Loader";
-import { toast } from "react-toastify";
+import { useToast } from "../context/ToastContext";
 import {
   removeFromCart,
   updateCart,
@@ -34,6 +34,7 @@ import { useNavigate } from "react-router-dom";
 const CartPage = () => {
   const dispatch = useDispatch();
   const navigateTo = useNavigate();
+  const toast = useToast();
 
   const { cartItems, totalPrice, loading, error } = useSelector(
     (state) => state.cart,
