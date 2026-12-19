@@ -10,10 +10,31 @@ import {
 } from "@mui/material";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { addToCart } from "../app/slices/cartSlice";
+import { toast } from "react-toastify";
 
 const ProductCard = ({ product }) => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { isAuthenticated } = useSelector((state) => state.user);
+
   if (!product) return null;
+
+  const handleAddToCart = (e) => {
+    e.preventDefault(); // Prevent Link navigation
+    e.stopPropagation();
+
+    if (!isAuthenticated) {
+      toast.error("Please login to add items to cart");
+      navigate("/login");
+      return;
+    }
+
+    dispatch(addToCart({ productId: product._id, quantity: 1 }));
+    toast.success("Added to cart!");
+  };
 
   return (
     <Link
@@ -115,6 +136,7 @@ const ProductCard = ({ product }) => {
           {/* Add to Cart Button */}
           <Box
             className="add-to-cart"
+            onClick={handleAddToCart}
             sx={{
               position: "absolute",
               bottom: 0,
@@ -164,7 +186,7 @@ const ProductCard = ({ product }) => {
                 fontFamily: "'Space Grotesk', sans-serif",
               }}
             >
-              Rs.{product.price}
+              ${product.price}
             </Typography>
             {product.originalPrice && (
               <Typography
@@ -174,7 +196,7 @@ const ProductCard = ({ product }) => {
                   fontSize: "0.85rem",
                 }}
               >
-                Rs.{product.originalPrice}
+                ${product.originalPrice}
               </Typography>
             )}
           </Box>

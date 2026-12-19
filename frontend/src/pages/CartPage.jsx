@@ -125,7 +125,7 @@ const CartPage = () => {
                         />
                       </Box>
                     </TableCell>
-                    <TableCell>Rs.{item?.price}</TableCell>
+                    <TableCell>${item?.price}</TableCell>
                     <TableCell>
                       <Select
                         size="small"
@@ -145,7 +145,7 @@ const CartPage = () => {
                       </Select>
                     </TableCell>
                     <TableCell align="right">
-                      Rs.{item?.price * item?.quantity}
+                      ${item?.price * item?.quantity}
                     </TableCell>
                   </TableRow>
                 ))
@@ -175,7 +175,7 @@ const CartPage = () => {
                     {item?.productId?.title}
                   </Typography>
                   <Typography color="error" fontWeight={600} sx={{ mt: 0.5 }}>
-                    Rs.{item?.price}
+                    ${item?.price}
                   </Typography>
                   <Box display="flex" alignItems="center" justifyContent="space-between" mt={1}>
                     <Select
@@ -196,7 +196,7 @@ const CartPage = () => {
                       ))}
                     </Select>
                     <Typography fontWeight={600}>
-                      Rs.{item?.price * item?.quantity}
+                      ${item?.price * item?.quantity}
                     </Typography>
                     <IconButton
                       color="error"
@@ -251,7 +251,7 @@ const CartPage = () => {
 
             <Box display="flex" justifyContent="space-between">
               <Typography>Subtotal:</Typography>
-              <Typography>Rs.{totalPrice}</Typography>
+              <Typography>${totalPrice}</Typography>
             </Box>
 
             <Divider sx={{ my: 2 }} />
@@ -265,7 +265,7 @@ const CartPage = () => {
 
             <Box display="flex" justifyContent="space-between">
               <Typography fontWeight="bold">Total:</Typography>
-              <Typography fontWeight="bold">Rs.{totalPrice}</Typography>
+              <Typography fontWeight="bold">${totalPrice}</Typography>
             </Box>
 
             <Button

@@ -15,9 +15,10 @@ import RemoveIcon from "@mui/icons-material/Remove";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { getAllProducts, getProductDetails } from "../app/slices/productSlice";
+import { getAllProducts, getProductDetails, clearError } from "../app/slices/productSlice";
 import { addToCart } from "../app/slices/cartSlice";
 import { useParams, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import Loader from "../components/Loader";
 const ProductDetail = () => {
   const [selectedImage, setSelectedImage] = useState(null);
@@ -29,7 +30,7 @@ const ProductDetail = () => {
   const { productDetail, loading, error } = useSelector(
     (state) => state.products,
   );
-  const { cartItems } = useSelector((state) => state.cart);
+  const { isAuthenticated } = useSelector((state) => state.user);
 
   const { products } = useSelector((state) => state.products);
   useEffect(() => {
@@ -52,16 +53,16 @@ const ProductDetail = () => {
 
   //add to cart handler
   const handleAddToCart = () => {
-    dispatch(addToCart({ productId: productDetail._id, quantity: qty }));
+    if (!isAuthenticated) {
+      toast.error("Please login to add items to cart");
+      navigateTo("/login");
+      return;
+    }
 
-    // navigateTo("/cart");
+    dispatch(addToCart({ productId: productDetail._id, quantity: qty }));
+    toast.success("Added to cart!");
   };
 
-  useEffect(() => {
-    if (cartItems.length > 0) {
-      navigateTo("/cart");
-    }
-  }, [cartItems]);
 
   return (
     <>
@@ -155,7 +156,7 @@ const ProductDetail = () => {
                   mt={2}
                   fontWeight={600}
                 >
-                  Rs.{productDetail?.price}
+                  ${productDetail?.price}
                 </Typography>
 
                 <Typography mt={2} color="text.main">

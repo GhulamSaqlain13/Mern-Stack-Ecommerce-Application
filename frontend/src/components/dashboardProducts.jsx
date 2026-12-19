@@ -190,7 +190,7 @@ const ProductCard = ({ product, onEdit }) => {
           </Typography>
 
           <Typography sx={{ color: "#DB4444", fontWeight: 600 }}>
-            Rs.{product.price}
+            ${product.price}
           </Typography>
 
           <Box sx={{ display: "flex", alignItems: "center" }}>

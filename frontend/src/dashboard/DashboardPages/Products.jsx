@@ -1,6 +1,5 @@
 import {
   Box,
-  Grid,
   Typography,
   Button,
   Dialog,
@@ -9,7 +8,18 @@ import {
   DialogActions,
   TextField,
   CircularProgress,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  IconButton,
+  Avatar,
+  Chip,
 } from "@mui/material";
+import EditIcon from "@mui/icons-material/Edit";
+import DeleteIcon from "@mui/icons-material/Delete";
 
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -17,13 +27,13 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   createProduct,
   updateProduct,
+  deleteProduct,
   getAllProducts,
   clearError,
   clearMessage,
 } from "../../app/slices/productSlice";
 
 import { toast } from "react-toastify";
-import ProductCard from "../../components/dashboardProducts";
 import Loader from "../../components/Loader";
 
 const PlusIcon = () => (
@@ -73,6 +83,12 @@ const Products = () => {
     });
 
     setOpen(true);
+  };
+
+  const handleDelete = (id) => {
+    if (window.confirm("Are you sure you want to delete this product?")) {
+      dispatch(deleteProduct(id));
+    }
   };
 
   const [formData, setFormData] = useState({
@@ -221,15 +237,101 @@ const Products = () => {
             </Button>
           </Box>
 
-          {/* Products Grid */}
+          {/* Products Table */}
           <Box sx={cardStyles}>
-            <Grid container spacing={3}>
-              {products?.map((product) => (
-                <Grid item xs={12} sm={6} md={4} lg={3} key={product._id}>
-                  <ProductCard product={product} onEdit={handleEdit} />
-                </Grid>
-              ))}
-            </Grid>
+            <TableContainer>
+              <Table sx={{ minWidth: 650 }}>
+                <TableHead>
+                  <TableRow>
+                    <TableCell sx={{ fontWeight: 600, color: "#57534E" }}>Image</TableCell>
+                    <TableCell sx={{ fontWeight: 600, color: "#57534E" }}>Title</TableCell>
+                    <TableCell sx={{ fontWeight: 600, color: "#57534E" }}>Category</TableCell>
+                    <TableCell sx={{ fontWeight: 600, color: "#57534E" }}>Price</TableCell>
+                    <TableCell sx={{ fontWeight: 600, color: "#57534E" }}>Stock</TableCell>
+                    <TableCell sx={{ fontWeight: 600, color: "#57534E" }} align="right">Actions</TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {products?.map((product) => (
+                    <TableRow
+                      key={product._id}
+                      sx={{
+                        "&:last-child td, &:last-child th": { border: 0 },
+                        "&:hover": { bgcolor: "#FAFAF9" },
+                      }}
+                    >
+                      <TableCell>
+                        <Avatar
+                          variant="rounded"
+                          src={product.images?.[0]?.url || "/placeholder.png"}
+                          alt={product.title}
+                          sx={{ width: 50, height: 50, bgcolor: "#f2f2f2" }}
+                        />
+                      </TableCell>
+                      <TableCell>
+                        <Typography sx={{ fontWeight: 500, color: "#0F0F10" }}>
+                          {product.title}
+                        </Typography>
+                        <Typography sx={{ fontSize: "12px", color: "#57534E", maxWidth: 200, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                          {product.description}
+                        </Typography>
+                      </TableCell>
+                      <TableCell>
+                        <Chip
+                          label={product.category || "Uncategorized"}
+                          size="small"
+                          sx={{
+                            bgcolor: "#F5F5F4",
+                            color: "#57534E",
+                            fontWeight: 500,
+                          }}
+                        />
+                      </TableCell>
+                      <TableCell>
+                        <Typography sx={{ fontWeight: 600, color: "#C8312F" }}>
+                          ${product.price}
+                        </Typography>
+                      </TableCell>
+                      <TableCell>
+                        <Chip
+                          label={product.stock > 0 ? `${product.stock} in stock` : "Out of stock"}
+                          size="small"
+                          sx={{
+                            bgcolor: product.stock > 0 ? "#E8F5E9" : "#FFEBEE",
+                            color: product.stock > 0 ? "#2E7D32" : "#C62828",
+                            fontWeight: 500,
+                          }}
+                        />
+                      </TableCell>
+                      <TableCell align="right">
+                        <IconButton
+                          size="small"
+                          onClick={() => handleEdit(product)}
+                          sx={{
+                            color: "#57534E",
+                            "&:hover": { bgcolor: "#E3F2FD", color: "#1976D2" },
+                          }}
+                        >
+                          <EditIcon fontSize="small" />
+                        </IconButton>
+                        <IconButton
+                          size="small"
+                          onClick={() => handleDelete(product._id)}
+                          disabled={loading}
+                          sx={{
+                            color: "#57534E",
+                            ml: 1,
+                            "&:hover": { bgcolor: "#FFEBEE", color: "#C62828" },
+                          }}
+                        >
+                          <DeleteIcon fontSize="small" />
+                        </IconButton>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
             {products?.length === 0 && (
               <Box
                 sx={{

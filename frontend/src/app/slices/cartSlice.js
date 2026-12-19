@@ -105,10 +105,19 @@ export const cartSlice = createSlice({
       })
 
       // ADD TO CART  //
+      .addCase(addToCart.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
       .addCase(addToCart.fulfilled, (state, action) => {
-        console.log("ADD TO CART PAYLOAD:", action.payload);
-        state.cartItems = action.payload?.cartItems;
-        state.totalPrice = action.payload?.totalPrice;
+        state.loading = false;
+        state.cartItems = action.payload?.cartItems || [];
+        state.totalPrice = action.payload?.totalPrice || 0;
+        state.message = "Item added to cart!";
+      })
+      .addCase(addToCart.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
       })
 
       //  UPDATE CART  //

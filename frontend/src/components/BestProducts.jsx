@@ -163,7 +163,7 @@ const BestProducts = () => {
                     <Typography
                       sx={{ color: "#DB4444", fontWeight: 600, mt: 1 }}
                     >
-                      Rs.{product.price}
+                      ${product.price}
                     </Typography>
 
                     <Box sx={{ display: "flex", alignItems: "center", mt: 1 }}>

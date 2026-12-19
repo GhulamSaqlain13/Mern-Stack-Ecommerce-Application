@@ -42,7 +42,7 @@ const ShopPage = () => {
 
   const [filters, setFilters] = useState({
     category: categoryFromUrl ? [categoryFromUrl] : [],
-    price: [0, 10000],
+    price: [0, 500],
     sort: "createdAt",
     order: "desc",
     page: 1,
@@ -130,12 +130,12 @@ const ShopPage = () => {
         onChange={handlePriceChange}
         valueLabelDisplay="auto"
         min={0}
-        max={10000}
+        max={500}
         sx={{ color: "primary.main" }}
       />
       <Box sx={{ display: "flex", justifyContent: "space-between", mb: 3 }}>
-        <Typography variant="body2">Rs.{filters.price[0]}</Typography>
-        <Typography variant="body2">Rs.{filters.price[1]}</Typography>
+        <Typography variant="body2">${filters.price[0]}</Typography>
+        <Typography variant="body2">${filters.price[1]}</Typography>
       </Box>
 
       <FormControl fullWidth size="small">

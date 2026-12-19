@@ -218,7 +218,7 @@ const Home = () => {
   const statCards = [
     {
       title: "Total Sales",
-      value: `Rs. ${stats.totalRevenue || 0}`,
+      value: `$${stats.totalRevenue || 0}`,
       badge: "Revenue",
       icon: <TrendingUpIcon />,
       bgColor: "#FDECEC",
@@ -584,7 +584,7 @@ const Home = () => {
                   bgcolor: "#C8312F",
                 }}
               />
-              Sales (Rs.)
+              Sales ($)
             </Box>
           </Box>
 
@@ -644,7 +644,7 @@ const Home = () => {
                       width: "44px",
                     }}
                   >
-                    <span>Rs. 0</span>
+                    <span>$0</span>
                   </Box>
 
                   {/* Chart Area */}
