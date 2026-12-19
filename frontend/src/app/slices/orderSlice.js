@@ -1,36 +1,25 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
+import API from "../api";
 
 // CREATE CHECKOUT SESSION
 export const createCheckoutSession = createAsyncThunk(
   "order/createCheckoutSession",
   async (_, { rejectWithValue }) => {
     try {
-      const res = await axios.post(
-        "http://localhost:5000/api/v1/payment/create-checkout-session",
-        {},
-        {
-          withCredentials: true,
-        },
-      );
-
+      const res = await API.post("/payment/create-checkout-session", {});
       return res.data;
     } catch (error) {
       return rejectWithValue(error.response?.data?.error || error.message);
     }
   },
 );
+
 // Fetch Orders (Admin)
 export const fetchOrders = createAsyncThunk(
   "orders/fetchOrders",
   async (_, thunkAPI) => {
     try {
-      const { data } = await axios.get(
-        "http://localhost:5000/api/v1/payment/admin/orders",
-        {
-          withCredentials: true,
-        },
-      );
+      const { data } = await API.get("/payment/admin/orders");
       return data.orders;
     } catch (error) {
       return thunkAPI.rejectWithValue(error.response?.data?.error || error.message);
@@ -54,16 +43,15 @@ const orderSlice = createSlice({
       .addCase(fetchOrders.pending, (state) => {
         state.loading = true;
       })
-
       .addCase(fetchOrders.fulfilled, (state, action) => {
         state.loading = false;
         state.orders = action.payload;
       })
-
       .addCase(fetchOrders.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       });
+
     builder
       .addCase(createCheckoutSession.pending, (state) => {
         state.loading = true;

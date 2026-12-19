@@ -1,16 +1,13 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
+import API from "../api";
 
 // Fetch Cart
 export const fetchCart = createAsyncThunk(
   "cart/fetchCart",
   async (_, { rejectWithValue }) => {
     try {
-      const { data } = await axios.get(
-        "http://localhost:5000/api/v1/cart/get-cart",
-        { withCredentials: true },
-      );
-      return data.cart; // backend returns { cartItems: [...], totalPrice: ... }
+      const { data } = await API.get("/cart/get-cart");
+      return data.cart;
     } catch (error) {
       return rejectWithValue(error.response?.data?.error || error.message);
     }
@@ -22,12 +19,8 @@ export const addToCart = createAsyncThunk(
   "cart/addToCart",
   async ({ productId, quantity }, { rejectWithValue }) => {
     try {
-      const res = await axios.post(
-        "http://localhost:5000/api/v1/cart/add-to-cart",
-        { productId, quantity },
-        { withCredentials: true },
-      );
-      return res.data.cart; // return cart object
+      const res = await API.post("/cart/add-to-cart", { productId, quantity });
+      return res.data.cart;
     } catch (error) {
       return rejectWithValue(error.response?.data?.error || error.message);
     }
@@ -39,12 +32,8 @@ export const updateCart = createAsyncThunk(
   "cart/updateCartItem",
   async ({ productId, quantity }, { rejectWithValue }) => {
     try {
-      const res = await axios.put(
-        `http://localhost:5000/api/v1/cart/update-cart/${productId}`,
-        { quantity },
-        { withCredentials: true },
-      );
-      return res.data.updatedCart; // updatedCart from backend
+      const res = await API.put(`/cart/update-cart/${productId}`, { quantity });
+      return res.data.updatedCart;
     } catch (error) {
       return rejectWithValue(error.response?.data?.error || error.message);
     }
@@ -56,11 +45,8 @@ export const removeFromCart = createAsyncThunk(
   "cart/removeFromCart",
   async (productId, { rejectWithValue }) => {
     try {
-      const res = await axios.delete(
-        `http://localhost:5000/api/v1/cart/remove-from-cart/${productId}`,
-        { withCredentials: true },
-      );
-      return res.data.cart; // return updated cart
+      const res = await API.delete(`/cart/remove-from-cart/${productId}`);
+      return res.data.cart;
     } catch (error) {
       return rejectWithValue(error.response?.data?.error || error.message);
     }
@@ -72,11 +58,8 @@ export const clearCart = createAsyncThunk(
   "cart/clearCart",
   async (_, { rejectWithValue }) => {
     try {
-      const res = await axios.delete(
-        "http://localhost:5000/api/v1/cart/clear-cart",
-        { withCredentials: true },
-      );
-      return res.data.cart; // empty cart
+      const res = await API.delete("/cart/clear-cart");
+      return res.data.cart;
     } catch (error) {
       return rejectWithValue(error.response?.data?.error || error.message);
     }
@@ -122,12 +105,12 @@ export const cartSlice = createSlice({
       })
 
       // ADD TO CART  //
-     .addCase(addToCart.fulfilled, (state, action) => {
+      .addCase(addToCart.fulfilled, (state, action) => {
         console.log("ADD TO CART PAYLOAD:", action.payload);
         state.cartItems = action.payload?.cartItems;
         state.totalPrice = action.payload?.totalPrice;
       })
- 
+
       //  UPDATE CART  //
       .addCase(updateCart.fulfilled, (state, action) => {
         state.cartItems = action.payload?.cartItems || [];

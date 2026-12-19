@@ -1,18 +1,14 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
+import API from "../api";
 
 // Fetch Dashboard Stats
 export const fetchAnalyticStats = createAsyncThunk(
   "dashboard/fetchStats",
   async (_, { rejectWithValue }) => {
     try {
-      const res = await axios.get(
-        "http://localhost:5000/api/v1/dashboard/stats",
-        {
-          withCredentials: true,
-          timeout: 10000, // 10 second timeout
-        }
-      );
+      const res = await API.get("/dashboard/stats", {
+        timeout: 10000,
+      });
       return res.data;
     } catch (error) {
       if (error.code === "ECONNABORTED" || error.code === "ERR_NETWORK") {
@@ -38,16 +34,13 @@ const analyticSlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder
-
       // Pending
       .addCase(fetchAnalyticStats.pending, (state) => {
         state.loading = true;
       })
-
       // Success
       .addCase(fetchAnalyticStats.fulfilled, (state, action) => {
         state.loading = false;
-
         state.stats = action.payload.stats;
         state.monthlySales = action.payload.monthlySales;
         state.topProducts = action.payload.topProducts;
@@ -55,7 +48,6 @@ const analyticSlice = createSlice({
         state.orderStatusStats = action.payload.orderStatusStats;
         state.recentOrders = action.payload.recentOrders;
       })
-
       .addCase(fetchAnalyticStats.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload || "Something went wrong";

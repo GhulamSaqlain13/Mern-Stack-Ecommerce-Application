@@ -1,23 +1,17 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
+import API from "../api";
 
 // Register User
 export const registerUser = createAsyncThunk(
   "user/register",
   async (formData, { rejectWithValue }) => {
     try {
-      const res = await axios.post(
-        "http://localhost:5000/api/v1/user/register",
-        formData,
-        {
-          withCredentials: true,
-          headers: { "Content-Type": "application/json" },
-        },
-      );
+      const res = await API.post("/user/register", formData, {
+        headers: { "Content-Type": "application/json" },
+      });
       console.log(res);
-      return res.data; // assume backend returns { user: {...}, token: "..." }
+      return res.data;
     } catch (error) {
-      //backend sy res ma error aa raha hai
       return rejectWithValue(error.response?.data?.error || error.message);
     }
   },
@@ -28,14 +22,9 @@ export const loginUser = createAsyncThunk(
   "user/login",
   async (formData, { rejectWithValue }) => {
     try {
-      const res = await axios.post(
-        "http://localhost:5000/api/v1/user/login",
-        formData,
-        {
-          withCredentials: true,
-          headers: { "Content-Type": "application/json" },
-        },
-      );
+      const res = await API.post("/user/login", formData, {
+        headers: { "Content-Type": "application/json" },
+      });
       return res.data;
     } catch (error) {
       return rejectWithValue(error.response?.data?.error || error.message);
@@ -48,9 +37,7 @@ export const logOutUser = createAsyncThunk(
   "user/logout",
   async (_, { rejectWithValue }) => {
     try {
-      const res = await axios.get("http://localhost:5000/api/v1/user/logout", {
-        withCredentials: true,
-      });
+      const res = await API.get("/user/logout");
       return res.data;
     } catch (error) {
       return rejectWithValue(error.response?.data?.error || error.message);
@@ -63,18 +50,16 @@ export const getUser = createAsyncThunk(
   "user/getUser",
   async (_, { rejectWithValue }) => {
     try {
-      const res = await axios.get("http://localhost:5000/api/v1/user/profile", {
-        withCredentials: true,
-        timeout: 5000, // 5 second timeout
+      const res = await API.get("/user/profile", {
+        timeout: 5000,
       });
       return res.data;
     } catch (error) {
-      // Handle all error types - network, timeout, 401, etc.
       if (error.code === "ECONNABORTED" || error.code === "ERR_NETWORK") {
-        return rejectWithValue(null); // Network/timeout error - treat as not logged in
+        return rejectWithValue(null);
       }
       if (error.response?.status === 401) {
-        return rejectWithValue(null); // user not logged in
+        return rejectWithValue(null);
       }
       return rejectWithValue(error.response?.data?.error || error.message);
     }
@@ -84,11 +69,11 @@ export const getUser = createAsyncThunk(
 //  Initial State
 const initialState = {
   isAuthenticated: false,
-  loading: false, // Changed to false - authChecked handles initial state
+  loading: false,
   user: null,
   error: null,
   message: null,
-  authChecked: false, // Track if initial auth check is done
+  authChecked: false,
 };
 
 // Slice
