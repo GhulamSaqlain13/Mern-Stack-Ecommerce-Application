@@ -19,7 +19,7 @@ import { getAllProducts, getProductDetails, clearError } from "../app/slices/pro
 import { addToCart } from "../app/slices/cartSlice";
 import { useParams, useNavigate } from "react-router-dom";
 import { useToast } from "../context/ToastContext";
-import Loader from "../components/Loader";
+import ProductDetailSkeleton from "../components/skeletons/ProductDetailSkeleton";
 const ProductDetail = () => {
   const [selectedImage, setSelectedImage] = useState(null);
   const [qty, setQty] = useState(1);
@@ -68,7 +68,7 @@ const ProductDetail = () => {
   return (
     <>
       {loading ? (
-        <Loader />
+        <ProductDetailSkeleton />
       ) : error ? (
         <p>{error?.data?.message || error.error}</p>
       ) : (

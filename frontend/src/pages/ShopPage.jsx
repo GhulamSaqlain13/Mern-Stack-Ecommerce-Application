@@ -29,6 +29,7 @@ import {
   getCategories,
 } from "../app/slices/productSlice";
 import ProductCard from "../components/ProductCard";
+import ProductGridSkeleton from "../components/skeletons/ProductGridSkeleton";
 
 const ShopPage = () => {
   const dispatch = useDispatch();
@@ -219,13 +220,17 @@ const ShopPage = () => {
                 Products
               </Typography>
               <Divider sx={{ mb: 2 }} />
-              <Grid container spacing={{ xs: 2, md: 4 }}>
-                {products?.map((product) => (
-                  <Grid size={{ xs: 6, sm: 6, md: 4 }} key={product._id}>
-                    <ProductCard product={product} />
-                  </Grid>
-                ))}
-              </Grid>
+              {loading ? (
+                <ProductGridSkeleton count={6} />
+              ) : (
+                <Grid container spacing={{ xs: 2, md: 4 }}>
+                  {products?.map((product) => (
+                    <Grid size={{ xs: 6, sm: 6, md: 4 }} key={product._id}>
+                      <ProductCard product={product} />
+                    </Grid>
+                  ))}
+                </Grid>
+              )}
               <Box sx={{ mt: 5, display: "flex", justifyContent: "center" }}>
                 <Pagination
                   count={totalPages}
