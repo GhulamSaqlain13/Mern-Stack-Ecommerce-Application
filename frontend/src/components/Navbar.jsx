@@ -351,9 +351,14 @@ const Navbar = () => {
           <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
             <Typography
               variant="h6"
+              component={Link}
+              to="/"
+              onClick={handleDrawerToggle}
               sx={{
                 fontFamily: "'Space Grotesk', sans-serif",
                 fontWeight: 700,
+                textDecoration: "none",
+                color: "#1a1a1a",
               }}
             >
               Exclusive
