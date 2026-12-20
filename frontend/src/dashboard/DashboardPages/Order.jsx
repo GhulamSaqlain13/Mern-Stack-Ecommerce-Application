@@ -12,6 +12,7 @@ import {
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchOrders } from "../../app/slices/orderSlice";
+import TableSkeleton from "../../components/skeletons/TableSkeleton";
 
 const cardStyles = {
   bgcolor: "#FFFFFF",
@@ -47,6 +48,10 @@ const Order = () => {
       ? { bg: "#E3F7EA", color: "#15803D" }
       : { bg: "#FDECEC", color: "#C8312F" };
   };
+
+  if (loading) {
+    return <TableSkeleton columns={8} rows={6} />;
+  }
 
   return (
     <>

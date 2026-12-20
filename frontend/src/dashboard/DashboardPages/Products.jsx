@@ -34,7 +34,7 @@ import {
 } from "../../app/slices/productSlice";
 
 import { useToast } from "../../context/ToastContext";
-import Loader from "../../components/Loader";
+import TableSkeleton from "../../components/skeletons/TableSkeleton";
 
 const PlusIcon = () => (
   <svg
@@ -177,7 +177,7 @@ const Products = () => {
   return (
     <>
       {loading ? (
-        <Loader />
+        <TableSkeleton columns={6} rows={5} hasAvatar={true} />
       ) : (
         <>
           {/* Page Header */}

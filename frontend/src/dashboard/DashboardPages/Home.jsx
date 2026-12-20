@@ -1,4 +1,5 @@
-import { Box, Typography, Button, CircularProgress } from "@mui/material";
+import { Box, Typography, Button } from "@mui/material";
+import DashboardHomeSkeleton from "../../components/skeletons/DashboardHomeSkeleton";
 import { BarChart, PieChart } from "@mui/x-charts";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -165,21 +166,7 @@ const Home = () => {
 
   // Show loading state
   if (loading) {
-    return (
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          minHeight: "60vh",
-          gap: 2,
-        }}
-      >
-        <CircularProgress sx={{ color: "#C8312F" }} />
-        <Typography sx={{ color: "#57534E" }}>Loading dashboard data...</Typography>
-      </Box>
-    );
+    return <DashboardHomeSkeleton />;
   }
 
   // Show error state
