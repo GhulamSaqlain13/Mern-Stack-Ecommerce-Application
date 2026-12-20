@@ -10,6 +10,7 @@ import {
   Badge,
 } from "@mui/material";
 import { useSelector } from "react-redux";
+import { Link } from "react-router-dom";
 
 const MenuIcon = () => (
   <svg
@@ -139,10 +140,10 @@ const Navbar = ({ toggleSidebar }) => {
           <MenuIcon />
         </IconButton>
 
-        {/* Logo */}
+        {/* Logo - Links to main website home */}
         <Typography
-          component="a"
-          href="/dashboard"
+          component={Link}
+          to="/"
           sx={{
             fontFamily: "'Space Grotesk', sans-serif",
             fontSize: "24px",
