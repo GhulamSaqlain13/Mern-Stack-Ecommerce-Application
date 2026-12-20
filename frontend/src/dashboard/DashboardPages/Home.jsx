@@ -148,9 +148,11 @@ const Home = () => {
   const hasMonthlyData = chartData.some((d) => d.sales > 0);
   const maxSales = Math.max(...chartData.map((d) => d.sales), 0);
 
-  const paymentChartData = (paymentStats || []).map((p) => ({
+  const paymentColors = ["#4169E1", "#10B981", "#F59E0B", "#EF4444", "#8B5CF6"];
+  const paymentChartData = (paymentStats || []).map((p, index) => ({
     label: p._id,
     value: p.count,
+    color: paymentColors[index % paymentColors.length],
   }));
 
   const orderStatusChartData = (orderStatusStats || []).map((o) => ({
@@ -473,19 +475,44 @@ const Home = () => {
             }}
           >
             {paymentChartData.length > 0 ? (
-              <PieChart
-                series={[
-                  {
-                    data: paymentChartData,
-                    innerRadius: 30,
-                    cx: 54,
-                    cy: 54,
-                  },
-                ]}
-                width={160}
-                height={160}
-                slotProps={{ legend: { hidden: true } }}
-              />
+              <>
+                <PieChart
+                  series={[
+                    {
+                      data: paymentChartData,
+                      innerRadius: 30,
+                      outerRadius: 50,
+                      paddingAngle: 2,
+                      cornerRadius: 4,
+                      cx: 54,
+                      cy: 54,
+                    },
+                  ]}
+                  width={120}
+                  height={120}
+                  slotProps={{ legend: { hidden: true } }}
+                />
+                <Box sx={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                  {paymentChartData.map((item) => (
+                    <Box key={item.label} sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                      <Box
+                        sx={{
+                          width: 10,
+                          height: 10,
+                          borderRadius: "50%",
+                          backgroundColor: item.color,
+                        }}
+                      />
+                      <Typography sx={{ fontSize: "14px", color: "#44403C", textTransform: "capitalize" }}>
+                        {item.label}
+                      </Typography>
+                      <Typography sx={{ fontSize: "14px", fontWeight: 600, color: "#1C1917" }}>
+                        ({item.value})
+                      </Typography>
+                    </Box>
+                  ))}
+                </Box>
+              </>
             ) : (
               <>
                 <svg width="108" height="108" viewBox="0 0 108 108">
