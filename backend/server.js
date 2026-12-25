@@ -9,6 +9,7 @@ import dashboardRoutes from "./routes/analyticsRoutes.js";
 import chatRoutes from "./routes/chatRoutes.js";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import { seedDefaultSettings } from "./models/storeSettingsModel.js";
 
 dotenv.config({ path: new URL("./.env", import.meta.url) });
 const app = express();
@@ -51,6 +52,10 @@ app.use("/api/v1/dashboard", dashboardRoutes);
 app.use("/api/v1/chat", chatRoutes);
 
 await connectDB();
+
+// Seed store settings for the AI agent
+await seedDefaultSettings();
+console.log("Store settings initialized for AI agent");
 
 app.listen(port, () => {
   console.log(`Server running on port ${port}`);

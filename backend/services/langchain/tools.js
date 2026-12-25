@@ -3,6 +3,7 @@ import { z } from "zod";
 import Order from "../../models/orderModel.js";
 import Ticket from "../../models/ticketModel.js";
 import Product from "../../models/productModel.js";
+import StoreSettings from "../../models/storeSettingsModel.js";
 import mongoose from "mongoose";
 
 /**
@@ -707,8 +708,166 @@ export const getCategoriesTool = tool(
   }
 );
 
+/**
+ * Tool: Get Store Configuration
+ * Fetches dynamic store settings like policies, shipping options, promotions
+ */
+export const getStoreConfigTool = tool(
+  async ({ settingKeys, category }) => {
+    try {
+      let query = { isActive: true };
+
+      if (settingKeys && settingKeys.length > 0) {
+        query.key = { $in: settingKeys };
+      }
+
+      if (category) {
+        query.category = category;
+      }
+
+      const settings = await StoreSettings.find(query).select("key value description category");
+
+      if (settings.length === 0) {
+        return JSON.stringify({
+          success: false,
+          message: "No settings found for the requested criteria.",
+        });
+      }
+
+      // Transform to key-value object for easier consumption
+      const configData = {};
+      settings.forEach((s) => {
+        configData[s.key] = {
+          ...s.value,
+          _description: s.description,
+          _category: s.category,
+        };
+      });
+
+      return JSON.stringify({
+        success: true,
+        config: configData,
+      });
+    } catch (error) {
+      return JSON.stringify({
+        success: false,
+        message: `Error fetching store config: ${error.message}`,
+      });
+    }
+  },
+  {
+    name: "get_store_config",
+    description:
+      "Fetches dynamic store configuration including policies, shipping options, promotions, and support hours. Use this FIRST when customer asks about store policies, shipping times, return/refund policies, or current promotions. Available keys: return_policy, refund_policy, shipping_options, cancellation_policy, current_promotions, support_hours, store_info. Categories: policy, shipping, payment, general, promotion.",
+    schema: z.object({
+      settingKeys: z
+        .array(z.string())
+        .optional()
+        .describe("Specific setting keys to fetch (e.g., ['return_policy', 'shipping_options'])"),
+      category: z
+        .enum(["policy", "shipping", "payment", "general", "promotion"])
+        .optional()
+        .describe("Filter settings by category"),
+    }),
+  }
+);
+
+/**
+ * Tool: Get Store Statistics
+ * Fetches real-time store statistics for the agent to reason about
+ */
+export const getStoreStatsTool = tool(
+  async ({ statType }) => {
+    try {
+      const stats = {};
+
+      if (!statType || statType === "products") {
+        const totalProducts = await Product.countDocuments();
+        const inStockProducts = await Product.countDocuments({ stock: { $gt: 0 } });
+        const lowStockProducts = await Product.countDocuments({ stock: { $gt: 0, $lte: 5 } });
+        stats.products = {
+          total: totalProducts,
+          inStock: inStockProducts,
+          lowStock: lowStockProducts,
+          outOfStock: totalProducts - inStockProducts,
+        };
+      }
+
+      if (!statType || statType === "orders") {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const orderStats = await Order.aggregate([
+          {
+            $facet: {
+              byStatus: [
+                { $group: { _id: "$status", count: { $sum: 1 } } }
+              ],
+              todayOrders: [
+                { $match: { createdAt: { $gte: today } } },
+                { $count: "count" }
+              ],
+              averageOrderValue: [
+                { $group: { _id: null, avg: { $avg: "$totalPrice" } } }
+              ]
+            }
+          }
+        ]);
+
+        const statusCounts = {};
+        orderStats[0]?.byStatus?.forEach((s) => {
+          statusCounts[s._id] = s.count;
+        });
+
+        stats.orders = {
+          byStatus: statusCounts,
+          todayCount: orderStats[0]?.todayOrders[0]?.count || 0,
+          averageValue: Math.round(orderStats[0]?.averageOrderValue[0]?.avg || 0),
+        };
+      }
+
+      if (!statType || statType === "categories") {
+        const categoryStats = await Product.aggregate([
+          { $group: { _id: "$category", count: { $sum: 1 }, avgPrice: { $avg: "$price" } } },
+          { $sort: { count: -1 } },
+        ]);
+        stats.categories = categoryStats.map((c) => ({
+          name: c._id,
+          productCount: c.count,
+          averagePrice: Math.round(c.avgPrice * 100) / 100,
+        }));
+      }
+
+      return JSON.stringify({
+        success: true,
+        stats,
+        generatedAt: new Date().toISOString(),
+      });
+    } catch (error) {
+      return JSON.stringify({
+        success: false,
+        message: `Error fetching stats: ${error.message}`,
+      });
+    }
+  },
+  {
+    name: "get_store_stats",
+    description:
+      "Fetches real-time store statistics including product counts, order statistics, and category breakdowns. Use when you need to reason about the store's current state or provide data-driven answers.",
+    schema: z.object({
+      statType: z
+        .enum(["products", "orders", "categories"])
+        .optional()
+        .describe("Specific stat type to fetch, or omit for all stats"),
+    }),
+  }
+);
+
 // Export all tools as an array
 export const supportTools = [
+  // Store data tools (query these first!)
+  getStoreConfigTool,
+  getStoreStatsTool,
   // Order & Support tools
   getOrderDetailsTool,
   getCustomerOrdersTool,
