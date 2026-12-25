@@ -6,6 +6,7 @@ import productRoutes from "./routes/productRoutes.js";
 import cartRoutes from "./routes/cartRoutes.js";
 import paymentRoutes from "./routes/paymentRoutes.js";
 import dashboardRoutes from "./routes/analyticsRoutes.js";
+import chatRoutes from "./routes/chatRoutes.js";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 
@@ -47,6 +48,7 @@ app.use("/api/v1/product", productRoutes);
 app.use("/api/v1/cart", cartRoutes);
 app.use("/api/v1/payment", paymentRoutes);
 app.use("/api/v1/dashboard", dashboardRoutes);
+app.use("/api/v1/chat", chatRoutes);
 
 await connectDB();
 
