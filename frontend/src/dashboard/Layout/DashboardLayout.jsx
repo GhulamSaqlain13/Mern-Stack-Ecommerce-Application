@@ -6,6 +6,7 @@ import Products from "../DashboardPages/Products";
 import Order from "../DashboardPages/Order";
 import Navbar from "./Navbar";
 import Profile from "../DashboardPages/Profile";
+import SupportTickets from "../DashboardPages/SupportTickets";
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { getUser } from "../../app/slices/userSlice";
@@ -71,6 +72,7 @@ const DashboardLayout = () => {
             <Route path="products" element={<Products />} />
             <Route path="orders" element={<Order />} />
             <Route path="profile" element={<Profile />} />
+              <Route path="tickets" element={<SupportTickets />} />
           </Routes>
         </Box>
       </Box>

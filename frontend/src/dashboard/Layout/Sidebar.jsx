@@ -89,10 +89,26 @@ const LogoutIcon = () => (
   </svg>
 );
 
+const TicketsIcon = () => (
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M15 5v2M15 11v2M15 17v2M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2z" />
+  </svg>
+);
+
 const navItems = [
   { label: "Dashboard", path: "/dashboard", icon: <DashboardIcon />, end: true },
   { label: "Products", path: "/dashboard/products", icon: <ProductsIcon /> },
   { label: "Orders", path: "/dashboard/orders", icon: <OrdersIcon /> },
+  { label: "Support Tickets", path: "/dashboard/tickets", icon: <TicketsIcon /> },
   { label: "Profile", path: "/dashboard/profile", icon: <ProfileIcon /> },
 ];
 

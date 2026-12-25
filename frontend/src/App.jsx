@@ -22,6 +22,7 @@ import ScrollToTop from "./components/ScrollToTop";
 import ProtectedRoute from "./ProtectedRoute";
 import AuthProvider from "./components/AuthProvider";
 import useToastNotification from "./hooks/useToastNotification";
+import { ChatWidget } from "./components/chat";
 const AppContent = () => {
   const location = useLocation();
   const hideNavbar =
@@ -73,6 +74,8 @@ const AppContent = () => {
         <Route path="*" element={<NotFound />} />
       </Routes>
       {!hideFooter && <Footer />}
+      {/* AI Chat Widget - Shows on all pages for logged-in users */}
+      <ChatWidget />
     </>
   );
 };
